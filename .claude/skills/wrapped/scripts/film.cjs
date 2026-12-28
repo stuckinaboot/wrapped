@@ -43,8 +43,15 @@ function copyFont(name){
  if(fs.existsSync(path.join(from,'LICENSE')))fs.copyFileSync(path.join(from,'LICENSE'),at('brand',id+'-LICENSE.txt'));
  console.log('brand/:',got.join(', '));
 }
+// Node doesn't look in the global npm folder by itself, and that's where `npm install -g playwright` puts it.
+function playwright(){
+ const places=[__dirname,wd];
+ try{places.push(execFileSync('npm',['root','-g'],{encoding:'utf8'}).trim())}catch{}
+ for(const p of places)try{return require(require.resolve('playwright',{paths:[p,path.dirname(p)]}))}catch(e){if(e.code!=='MODULE_NOT_FOUND')throw e}
+ fail('Playwright is missing. Run: npm install -g playwright && npx playwright install chromium');
+}
 async function browser(width,use){
- const {chromium}=require('playwright');
+ const {chromium}=playwright();
  const type={'.js':'text/javascript','.mjs':'text/javascript','.html':'text/html','.json':'application/json','.css':'text/css','.svg':'image/svg+xml'};
  // Only what a film loads: the work folder also holds private stats, so nothing else is served.
  const srv=http.createServer((q,r)=>{
