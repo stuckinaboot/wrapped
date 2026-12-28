@@ -1,6 +1,6 @@
 ---
 name: wrapped
-description: Make a short cinematic "Wrapped" film with music about anyone's or anything's year, in a style invented for that subject. Works for a repo, product or project, a person's year with Claude, ChatGPT or Claude Code, anything with dates, such as workouts or reading, or any topic in the world, such as brown bears, an election or a war. Covers this year by default, or any time range. Use when the user asks for a wrapped, year in review or recap film, or wants to change one.
+description: Make a short cinematic "Wrapped" film with music about anyone's or anything's year, in a style invented for that subject. Works for a repo, product or project, a person's year with Claude, ChatGPT or Claude Code, anything with dates, such as workouts or reading, or any topic in the world, such as brown bears, an election or a war. Covers the past year by default, or any time range. Use when the user asks for a wrapped, year in review or recap film, or wants to change one.
 user-invocable: true
 argument-hint: "[what it's about] [time range] [quick | standard | full] | [what to change]"
 ---
@@ -32,7 +32,7 @@ Everything else here is advice.
 
 `S` is this skill's folder. `W` is a work folder **outside any repo**, because it holds private stats and many frames. You need Node, Playwright with Chromium, ffmpeg, and Python 3 with numpy.
 
-1. **Settle the subject and dates.** Use what they said. In a repo with nothing else said, it's that project. No dates means this calendar year. Then ask everything you need in [one short message](#the-opening-question), before any other work.
+1. **Settle the subject and dates.** Use what they said. In a repo with nothing else said, it's that project. No dates means the past year: the 12 months up to today, so a film made in January isn't empty. Then ask everything you need in [one short message](#the-opening-question), before any other work.
 2. **Find the story.** Gather more than you need, then work out two or three different points the subject could make, each with its ending, and keep the strongest. It takes a minute or two and matters more than anything after it. Tell the user about the others when you show the captions or the finished film. Then ask what shape the subject already has. If something happened, with a turn and an ending, tell it as a story. If it's made of parts people know by name, a tour of those parts may be clearer. Many are a bit of both. Leave out big news that doesn't serve the point, unless that would mislead, and tell the user what you left out. [Facts](references/facts.md) covers git history, chat exports, dated lists, metrics and web research.
 3. **Find the look.** Study the subject first: a project has a brand, an animal has a habitat, an event has places. Think of a few different ideas, then pick the one that fits only this. [Look](references/look.md) has ways in, and notes on craft.
 4. **Write the captions.** Read [clarity](references/clarity.md) first. Title the film after its subject, not the tool that made it. A minute holds about ten captions, title included, and one with two sentences counts as two. Run up to 90 seconds rather than rush them.
@@ -46,9 +46,10 @@ Everything else here is advice.
 Ask once, at the very start, and wait for the answer:
 
 - **Just make it, or review along the way?** Just make it (default) runs to the finished film without stopping. Review stops once, to show the captions and stills before the full render.
+- **What timeframe?** The past year is the default. Say which dates that is.
 - **Quick, standard or full?** Standard is the default. Give the rough times below.
 
-Make it easy to answer in a word: "go" means both defaults. Skip what their request already answers: "surprise me" is just make it, "make it quick" is Quick. If nothing is left to ask, start.
+Make it easy to answer in a word: "go" means all the defaults. Skip what their request already answers: "surprise me" is just make it, "make it quick" is Quick, "movies in 2026" is that calendar year. If nothing is left to ask, start.
 
 Add to the same message only what you can't settle yourself: the angle, if a topic is very broad, and any yes you need to use something private. If nobody is there to answer, use the defaults, pick the angle, leave the private things out, and say so at the end. A plain "go" isn't a yes to using something private.
 

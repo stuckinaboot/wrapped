@@ -7,7 +7,7 @@ Spotify Wrapped, but for anything.
 It works for a GitHub repo, your year of running, a person, a place, or any topic in the world.
 
 ```
-/wrapped                          the project you're in, this year
+/wrapped                          the project you're in, over the past year
 /wrapped movies in 2026
 /wrapped brown bears
 /wrapped my-runs.csv 2025
@@ -49,9 +49,9 @@ You can also ask your agent to install what's missing.
 /wrapped <subject> [time range] [quick | standard | full]
 ```
 
-The time range is this year unless you give another, such as `2024` or `2025-06..2026-03`.
+The time range is the past year, meaning the 12 months up to today, unless you give another, such as `2024` or `2025-06..2026-03`.
 
-It starts with one short question: should it just make the film, or let you review along the way, and how fast? Say "go" for the defaults, which are just make it, at standard speed. If your request already says, it won't ask.
+It starts with one short question: should it just make the film or let you review along the way, what timeframe, and how fast? Say "go" for the defaults: just make it, the past year, standard speed. If your request already says, it won't ask.
 
 | | What you get | Roughly |
 |---|---|---|

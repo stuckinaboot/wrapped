@@ -16,7 +16,7 @@ Never put anything private in a search or a web address: names, emails, chat tit
 
 ## Read the year
 
-Both scripts take any range of 12 days or more: `2026`, `2025-06..2026-03`, `2024..2026`, or `2025-06..` up to today. They print totals and the shape of the period in 12 parts.
+Both scripts take any range of 12 days or more: `2026`, `2025-06..2026-03`, `2024..2026`, or `2025-06..` up to today. For the past year, start the day after this date last year: on 14 March 2026, that's `2025-03-15..`. They print totals and the shape of the period in 12 parts.
 
 **A project.** `python3 $S/scripts/history.py 2026 > $W/private-stats.txt`, run inside the repo. If it warns about a shallow clone, fetch the history it names and rerun. Read all the commit titles; the themes are in there. Read its list of folders too: if the repo also holds side projects, leave their folders out of the count: `history.py 2026 playground experiments`.
 
@@ -48,7 +48,7 @@ Ask what the project exists to do, or what the person would be proud of, then co
 | Anything with dates | How many, the longest streak, the busiest month, one total that matters (km, pages) |
 
 - **Public sources first:** chain data, package registries, the GitHub API, the public site. Ask in the opening message before reading private analytics or a production database, and before showing anything from them. Without a yes, leave them out.
-- **Count the year only.** Subtract the total on January 1, or filter by date.
+- **Count the timeframe only.** Subtract the total from the day before it starts, or filter by date.
 - **Look behind each number** before trusting it: how much is bots, one big user, or one big day? Say what you found. Wallets and accounts aren't people.
 - **Leave out what misleads.** If activity fell, show a total and don't imply growth.
 - **Pick 4-6.** If the user is reviewing, show them the candidates with the captions. Either way, tell them how each number was counted and what could mislead.
