@@ -24,8 +24,8 @@ Both scripts take any range of 12 days or more: `2026`, `2025-06..2026-03`, `202
 
 1. Get the data. In ChatGPT or Claude, the user asks for a data export in the settings and gets a download link by email; pass the `.zip` as it is. Claude Code keeps sessions in `~/.claude/projects`, but only 30 days of them by default.
 2. Start with the counts. They come from dates alone. Tell the user that the script runs on their machine, but that you see whatever it prints.
-3. For themes, ask the user first: "What did you use it for this year?" That may be all you need.
-4. Only if they agree, rerun with `--titles` and suggest 4-6 broad themes for them to choose from. Titles can be very personal, so don't repeat sensitive ones back.
+3. For themes, ask in the opening message: "What did you use it for this year?" That may be all you need.
+4. Only if they agree there, rerun with `--titles` and suggest 4-6 broad themes for them to choose from. If they don't answer, leave themes out. Titles can be very personal, so don't repeat sensitive ones back.
 5. Don't open the messages themselves unless the user asks you to.
 
 Only read exports that belong to the user. If the data covers part of the year, say so in the film ("Since June") or ask for the rest.
@@ -47,11 +47,11 @@ Ask what the project exists to do, or what the person would be proud of, then co
 | Year with AI | Chats, messages sent, active days, longest streak, busiest month |
 | Anything with dates | How many, the longest streak, the busiest month, one total that matters (km, pages) |
 
-- **Public sources first:** chain data, package registries, the GitHub API, the public site. Ask before reading private analytics or a production database, and again before showing anything from them.
+- **Public sources first:** chain data, package registries, the GitHub API, the public site. Ask in the opening message before reading private analytics or a production database, and before showing anything from them. Without a yes, leave them out.
 - **Count the year only.** Subtract the total on January 1, or filter by date.
 - **Look behind each number** before trusting it: how much is bots, one big user, or one big day? Say what you found. Wallets and accounts aren't people.
 - **Leave out what misleads.** If activity fell, show a total and don't imply growth.
-- **Show the user** the candidates, how each was counted and what could mislead, and let them pick 4-6.
+- **Pick 4-6.** If the user is reviewing, show them the candidates with the captions. Either way, tell them how each number was counted and what could mislead.
 - **Save the counting script** next to the story so the numbers can be checked and rerun next year.
 
 

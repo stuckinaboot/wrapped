@@ -23,7 +23,7 @@ Make a short film, about a minute, that someone would send to a friend. You're t
 1. **Every word and number is true**, checked at its source. Round so it stays true ("27,000+" only if it's more). If a picture stands for a number, it's the right number.
 2. **Nothing private or confidential gets out.** Read [sharing](references/sharing.md) before writing captions.
 3. **It's fair**, and gentle where people were hurt.
-4. **The user sees the captions and stills before the full render.** For a person or a topic, wait for their OK. If nobody is there to answer, finish it, keep it private and say it still needs their OK.
+4. **The user decides who sees it.** Keep the finished film private, even if they told you to just make it.
 5. **Made-up data says so,** on the first shot and the last.
 
 Everything else here is advice.
@@ -32,14 +32,27 @@ Everything else here is advice.
 
 `S` is this skill's folder. `W` is a work folder **outside any repo**, because it holds private stats and many frames. You need Node, Playwright with Chromium, ffmpeg, and Python 3 with numpy.
 
-1. **Settle the subject and dates.** Use what they said. In a repo with nothing else said, it's that project. No dates means this calendar year. If a topic is broad, ask what angle they want, or pick one and say so if they can't answer. Offer the three speeds below in the same message. If they've already said, or don't answer, don't wait: use Standard and say so.
-2. **Find the story.** Gather more than you need, then work out two or three different points the subject could make, each with its ending, and keep the strongest. It takes a minute or two and matters more than anything after it. Mention the others when you show the captions. Then ask what shape the subject already has. If something happened, with a turn and an ending, tell it as a story. If it's made of parts people know by name, a tour of those parts may be clearer. Many are a bit of both. Leave out big news that doesn't serve the point, unless that would mislead, and tell the user what you left out. [Facts](references/facts.md) covers git history, chat exports, dated lists, metrics and web research.
+1. **Settle the subject and dates.** Use what they said. In a repo with nothing else said, it's that project. No dates means this calendar year. Then ask everything you need in [one short message](#the-opening-question), before any other work.
+2. **Find the story.** Gather more than you need, then work out two or three different points the subject could make, each with its ending, and keep the strongest. It takes a minute or two and matters more than anything after it. Tell the user about the others when you show the captions or the finished film. Then ask what shape the subject already has. If something happened, with a turn and an ending, tell it as a story. If it's made of parts people know by name, a tour of those parts may be clearer. Many are a bit of both. Leave out big news that doesn't serve the point, unless that would mislead, and tell the user what you left out. [Facts](references/facts.md) covers git history, chat exports, dated lists, metrics and web research.
 3. **Find the look.** Study the subject first: a project has a brand, an animal has a habitat, an event has places. Think of a few different ideas, then pick the one that fits only this. [Look](references/look.md) has ways in, and notes on craft.
 4. **Write the captions.** Read [clarity](references/clarity.md) first. Title the film after its subject, not the tool that made it. A minute holds about ten captions, title included, and one with two sentences counts as two. Run up to 90 seconds rather than rush them.
 5. **Make it.** `node $S/scripts/film.cjs setup $W`, then write `$W/story.json` and `$W/scene.js`, plus `$W/score.py` for music. [Tool](references/tool.md) explains the parts. [Graphics](references/graphics.md) helps you choose between Three.js, canvas, shaders and others. Draw stills early and often: `film.cjs stills $W`, then look at `$W/sheet.jpg`. Then `film.cjs preview $W` shows the motion.
 6. **Check it.** `python3 $S/scripts/check.py $W/story.json`, inside the project if there is one. It catches slips, not meaning, so reread every caption as a stranger would, and list anything you worked out yourself rather than read.
-7. **Show it to fresh eyes.** You know what everything means, so you can't judge whether it's clear. Do the [cold viewing](references/clarity.md) on the preview and fix what it finds. Look at one full-size frame per scene too, and settle every word now: fixing them after the full render means doing it twice. Then show the user the captions and stills.
-8. **Finish.** `film.cjs render $W`, `film.cjs encode $W`, then look through the finished film. Ask the user to listen before they share it, since you can't. Send `film.mp4`. If you can publish pages, publish `$W/page/` privately and let the user decide who sees it. If `$W` is temporary, offer to keep the story, scene and score somewhere lasting.
+7. **Show it to fresh eyes.** You know what everything means, so you can't judge whether it's clear. Do the [cold viewing](references/clarity.md) on the preview and fix what it finds. Look at one full-size frame per scene too, and settle every word now: fixing them after the full render means doing it twice. If the user chose to review, show them the captions and stills now and wait for their OK. Otherwise carry on.
+8. **Finish.** `film.cjs render $W`, `film.cjs encode $W`, then look through the finished film. Ask the user to listen before they share it, since you can't. Send `film.mp4`. If they haven't seen the captions, list them, with anything you worked out, left out or weren't sure of. If you can publish pages, publish `$W/page/` privately and let the user decide who sees it. If `$W` is temporary, offer to keep the story, scene and score somewhere lasting.
+
+## The opening question
+
+Ask once, at the very start, and wait for the answer:
+
+- **Just make it, or review along the way?** Just make it (default) runs to the finished film without stopping. Review stops once, to show the captions and stills before the full render.
+- **Quick, standard or full?** Standard is the default. Give the rough times below.
+
+Make it easy to answer in a word: "go" means both defaults. Skip what their request already answers: "surprise me" is just make it, "make it quick" is Quick. If nothing is left to ask, start.
+
+Add to the same message only what you can't settle yourself: the angle, if a topic is very broad, and any yes you need to use something private. If nobody is there to answer, use the defaults, pick the angle, leave the private things out, and say so at the end. A plain "go" isn't a yes to using something private.
+
+After that, don't stop to ask unless you can't go on without them, or you find you need a yes for something private and the film doesn't work without it.
 
 ## Speed or quality
 
@@ -51,12 +64,12 @@ Everything else here is advice.
 
 Whatever the speed, the story comes first. Richer pictures on a weaker story lose to a simple film with something to say.
 
-Times are for a 4-core machine with no GPU. Facts, privacy and fairness get the same care at every speed. "Make it quick" or "go all out" is an answer, so don't ask again.
+Times are for a 4-core machine with no GPU. Facts, privacy and fairness get the same care at every speed.
 
 **Overlap what doesn't depend on each other.** Write the music while the scene is being drawn, and look up several facts at once. Only the full render needs the machine to itself.
 
 ## Changing a film
 
-Change the smallest thing that does it, show stills, then redo only the seconds that changed (`render $W 12-18`) and update the same page. If the last shot looks back over the film, redo that too. For a project, keep its story, scene and score in the repo, e.g. `docs/wrapped/2026/`, so it can be changed later. Never put a personal film in a repo unless the user asks.
+Change the smallest thing that does it, check stills, then redo only the seconds that changed (`render $W 12-18`) and update the same page. Show the stills first only if the user wants to review. If the last shot looks back over the film, redo that too. For a project, keep its story, scene and score in the repo, e.g. `docs/wrapped/2026/`, so it can be changed later. Never put a personal film in a repo unless the user asks.
 
 Keep one subject's private numbers, brand files and stories out of this folder, so it can be copied to anyone as is.

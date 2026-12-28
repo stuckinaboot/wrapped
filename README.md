@@ -49,7 +49,9 @@ You can also ask your agent to install what's missing.
 /wrapped <subject> [time range] [quick | standard | full]
 ```
 
-The time range is this year unless you give another, such as `2024` or `2025-06..2026-03`. There are three speeds:
+The time range is this year unless you give another, such as `2024` or `2025-06..2026-03`.
+
+It starts with one short question: should it just make the film, or let you review along the way, and how fast? Say "go" for the defaults, which are just make it, at standard speed. If your request already says, it won't ask.
 
 | | What you get | Roughly |
 |---|---|---|
@@ -59,7 +61,7 @@ The time range is this year unless you give another, such as `2024` or `2025-06.
 
 Those times are from a 4-core machine with no graphics card.
 
-You see the captions and some stills before the full film is drawn. To change something afterwards, just say what: `/wrapped make the ending slower`.
+If you choose to review, you see the captions and some stills before the full film is drawn. If not, you get the finished film and a list of its captions. To change something afterwards, just say what: `/wrapped make the ending slower`.
 
 Listen to the film before you share it. The agent writes the music but can't hear it.
 
