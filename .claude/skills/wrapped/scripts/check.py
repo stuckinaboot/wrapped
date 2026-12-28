@@ -2,7 +2,7 @@
 
 check.py <story.json>   (run it inside the project, if there is one)
 """
-import json, pathlib, re, subprocess, sys, urllib.parse
+import datetime, json, pathlib, re, subprocess, sys, urllib.parse
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from history import commits, git
@@ -39,6 +39,22 @@ TOPIC = {
 UNITS = {"thousand": 1e3, "k": 1e3, "million": 1e6, "m": 1e6, "billion": 1e9, "b": 1e9, "trillion": 1e12, "t": 1e12}
 YEAR = r"(?:19|20)\d\d"
 NUMBER = r"\d(?:[\d,]*\d)?(?:\.\d+)?"
+
+MONTH = r"(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?"
+DAY = r"(\d\d?)(?:st|nd|rd|th)?"
+# Only dates with a year: in "In March 28 people left", 28 is a count.
+FULL_DATE = rf"\b(?:{MONTH} {DAY},? ({YEAR})|{DAY} {MONTH},? ({YEAR}))\b(?![,.]?\d)"
+
+def without_dates(text, sourced, as_of):
+    """Drop full dates, whose day isn't a figure, if the card has sources or it's the day the facts were checked."""
+    def drop(m):
+        month, day, year = m.group(1, 2, 3) if m.group(1) else m.group(5, 4, 6)
+        try:
+            date = datetime.datetime.strptime(f"{year} {month[:3]} {day}", "%Y %b %d").date()
+        except ValueError:
+            return m.group(0)
+        return " " if sourced or date.isoformat() == as_of else m.group(0)
+    return re.sub(FULL_DATE, drop, text, flags=re.I)
 
 def as_number(text):
     return float(re.search(NUMBER, text).group(0).replace(",", ""))
@@ -130,6 +146,7 @@ def check(path):
         plain = shown(card)
         for name in story.get("names", []):
             plain = re.sub(re.escape(name), "", plain, flags=re.I)
+        plain = without_dates(plain, card.get("sources"), story.get("asOf"))
         dated = lambda n: re.fullmatch(YEAR, n) and card.get("sources")  # a year on a sourced card is a date
         found += [f"number with nothing behind it: {n}" for n in re.findall(NUMBER, plain) if as_number(n) not in backed and not dated(n) and not (card.get("claim") is False and n in str(story.get("period", "")))]
     if topic and (anonymous or personal):
