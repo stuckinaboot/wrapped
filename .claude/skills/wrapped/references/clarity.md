@@ -20,7 +20,7 @@ A little mystery is fine if the film answers it.
 
 Show the preview to someone who knows nothing about it. If you can start a fresh assistant, give it only frames from the film, in order: no plan, no story file, no project name. If you have no tool for that but `claude` is installed, `claude -p` allowed only to read a folder of those frames works too (add `</dev/null`, or it waits for input). Otherwise look at the frames yourself as a stranger would, and tell the user nobody fresh has seen it. If they're reviewing, they can show a friend. Pick one frame per caption, after counting, typing and building have finished, or they read as mistakes: `film.cjs stills $W 4 9 15` leaves them in `$W/stills/`; copy those to a folder with a neutral name. Ask:
 
-1. What is this about, and what is the subject?
+1. What is this about, what is the subject, and what stretch of time does it cover?
 2. Did the pictures make sense without being explained? Did any line talk about the style instead of the subject?
 3. Go through every line of text. What does it mean? Which words were unclear, or came too early?
 4. Where did your eye go? Was anything distracting, or on screen without helping?

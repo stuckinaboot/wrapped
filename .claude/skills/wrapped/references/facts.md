@@ -46,7 +46,7 @@ Some subjects exist only in the user's head: their dog's year, a trip, a baby's 
 If the user asks for a film about someone known for their work, such as a scientist, an artist or an athlete, you can look up that work.
 
 - **Be sure it's them.** Names repeat, so match at least two things, such as their field and their own site. If you can't, ask.
-- **Only what they published or did professionally.** Leave out home, family, health, whereabouts and anything they didn't make public themselves, even if it's easy to find. If all you find is private life, stop and tell the user.
+- **Only what they published or did professionally,** in the timeframe. Leave out home, family, health, whereabouts and anything they didn't make public themselves, even if it's easy to find. If all you find is private life, stop and tell the user.
 - **The user sees the captions before the full render,** in every mode. If nobody is there, finish it, keep it private and say it still needs their OK.
 - Set both `topic` and `personal`, so the check looks at sources and privacy.
 

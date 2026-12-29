@@ -7,7 +7,7 @@ argument-hint: "[what it's about] [time range] [quick | standard | full] | [what
 
 # Wrapped
 
-Make a short film, about a minute, that someone would send to a friend. You're the director: the picture, the pacing, the type and the music are yours to invent.
+Make a short film, about a minute, that looks back over a stretch of time and that someone would send to a friend. You're the director: the picture, the pacing, the type and the music are yours to invent.
 
 ## If you're reading this on the web
 
@@ -30,11 +30,12 @@ If that's blocked, `git clone --depth 1 https://github.com/stuckinaboot/wrapped`
 
 ## What must hold
 
-1. **Every word and number is true**, checked at its source. Round so it stays true ("27,000+" only if it's more). If a picture stands for a number, it's the right number.
-2. **Nothing private or confidential gets out.** Read [sharing](references/sharing.md) before writing captions.
-3. **It's fair**, and gentle where people were hurt.
-4. **The user decides who sees it.** Keep the finished film private, even if they told you to just make it.
-5. **Made-up data says so,** on the first shot and the last.
+1. **It looks back over a stretch of time.** The film says which one, and what it shows happened inside it. Anything older is only background. A film about who or what the subject is, with no period, is a portrait, not a Wrapped.
+2. **Every word and number is true**, checked at its source. Round so it stays true ("27,000+" only if it's more). If a picture stands for a number, it's the right number.
+3. **Nothing private or confidential gets out.** Read [sharing](references/sharing.md) before writing captions.
+4. **It's fair**, and gentle where people were hurt.
+5. **The user decides who sees it.** Keep the finished film private, even if they told you to just make it.
+6. **Made-up data says so,** on the first shot and the last.
 
 Everything else here is advice.
 
@@ -45,11 +46,11 @@ Everything else here is advice.
 **Tools.** You need to be able to run commands; if you can't, say so and stop. Check for Node, ffmpeg, Python 3 with numpy, and Playwright with Chromium (`npm install -g playwright && npx playwright install chromium`). Set up whatever is missing yourself rather than handing the user steps, but get their OK first, in the opening question.
 
 1. **Settle the subject and dates.** Use what they said. In a repo with nothing else said, it's that project, unless it's this skill's own repo. If there's no subject at all, ask. No dates means the past year: the 12 months up to today, so a film made in January isn't empty. Then ask everything you need in [one short message](#the-opening-question), before any other work.
-2. **Find the story.** Gather more than you need, then work out two or three different points the subject could make, each with its ending, and keep the strongest. It takes a minute or two and matters more than anything after it. Tell the user about the others when you show the captions or the finished film. Then ask what shape the subject already has. If something happened, with a turn and an ending, tell it as a story. If it's made of parts people know by name, a tour of those parts may be clearer. Many are a bit of both. Leave out big news that doesn't serve the point, unless that would mislead, and tell the user what you left out. [Facts](references/facts.md) covers git history, chat exports, dated lists, metrics and web research.
+2. **Find the story.** Gather more than you need from inside the timeframe. If there's too little, say so and offer a longer one, or ask for details. If nobody is there to answer, use a longer one and say so. Then work out two or three different points the subject could make, each with its ending, and keep the strongest. It takes a minute or two and matters more than anything after it. Tell the user about the others when you show the captions or the finished film. Then ask what shape the subject already has. If something happened, with a turn and an ending, tell it as a story. If it's made of parts people know by name, a tour of those parts may be clearer. Many are a bit of both. Leave out big news that doesn't serve the point, unless that would mislead, and tell the user what you left out. [Facts](references/facts.md) covers git history, chat exports, dated lists, metrics and web research.
 3. **Find the look.** Study the subject first: a project has a brand, an animal has a habitat, an event has places. Think of a few different ideas, then pick the one that fits only this. [Look](references/look.md) has ways in, and notes on craft.
 4. **Write the captions.** Read [clarity](references/clarity.md) first. Call the film "[Subject] Wrapped", such as "World Cup Wrapped" or "Biscuit Wrapped", unless the user wants another name. Use that name wherever the film shows its title, too. A minute holds about ten captions, title included, and one with two sentences counts as two. Run up to 90 seconds rather than rush them.
 5. **Make it.** `node $S/scripts/film.cjs setup $W`, then write `$W/story.json` and `$W/scene.js`, plus `$W/score.py` for music. [Tool](references/tool.md) explains the parts. [Graphics](references/graphics.md) helps you choose between Three.js, canvas, shaders and others, and covers real photos and video. Draw stills early and often: `film.cjs stills $W`, then look at `$W/sheet.jpg`. Then `film.cjs preview $W` shows the motion.
-6. **Check it.** `python3 $S/scripts/check.py $W/story.json`, inside the project if there is one. It catches slips, not meaning, so reread every caption as a stranger would, and list anything you worked out yourself rather than read.
+6. **Check it.** `python3 $S/scripts/check.py $W/story.json`, inside the project if there is one. It catches slips, not meaning, so reread every caption as a stranger would, make sure each moment falls inside the timeframe or is clearly background, and list anything you worked out yourself rather than read.
 7. **Show it to fresh eyes.** You know what everything means, so you can't judge whether it's clear. Do the [cold viewing](references/clarity.md) on the preview and fix what it finds. Look at one full-size frame per scene too, and settle every word now: fixing them after the full render means doing it twice. If the user chose to review, show them the captions, stills and preview now and wait for their OK. Do the same for a film about [a real person](references/facts.md#a-person-with-public-work) you looked up, even if they said to just make it. Otherwise carry on.
 8. **Finish.** `film.cjs render $W`, `film.cjs encode $W`, then look through the finished film. Ask the user to listen before they share it, since you can't. Send `film.mp4`. If they haven't seen the captions, list them, with anything you worked out, left out or weren't sure of. If you can publish pages, publish `$W/page/` privately and let the user decide who sees it. If `$W` is temporary, offer to keep the story, scene and score somewhere lasting.
 
