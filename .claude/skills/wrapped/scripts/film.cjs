@@ -112,13 +112,14 @@ async function worker(k,{folder,width,fps,spans}){
  await browser(width,async shot=>{for(let i=k;i<n;i+=WORKERS){const f=at(folder,String(i).padStart(5,'0')+'.jpg');if(!inSpans(spans,i/fps)||fs.existsSync(f))continue;fs.writeFileSync(f+'.tmp',await shot(i/fps));fs.renameSync(f+'.tmp',f)}});
 }
 async function preview(){
- const {film}=load(),spans=readSpans(args,film),fps=12,w=640,[a,b]=spans[0]??[0,film.seconds];if(spans.length>1)fail('preview: one range at a time');
+ const {s,film}=load(),spans=readSpans(args,film),fps=12,w=640,[a,b]=spans[0]??[0,film.seconds];if(spans.length>1)fail('preview: one range at a time');
  fs.rmSync(at('preview'),{recursive:true,force:true});fs.mkdirSync(at('preview'),{recursive:true});await draw('preview',w,fps,spans);
  // Real cost: full-size frames spread over the film, after one to warm up.
  let ms=0;const probes=[.1,.3,.5,.7,.9].map(k=>k*film.seconds);await browser(film.size[0],async shot=>{await shot(0);const t0=Date.now();for(const t of probes)await shot(t);ms=(Date.now()-t0)/probes.length});
  const first=Math.ceil(a*fps),each=b-a<=15?2:6,rows=Math.ceil((b-a)*fps/each/8);
  const input=['-framerate',String(fps),'-start_number',String(first),'-i','preview/%05d.jpg'];
- ff([...input,'-c:v','libx264','-crf','24','-pix_fmt','yuv420p','-vf','scale=trunc(iw/2)*2:trunc(ih/2)*2','preview.mp4']);
+ let sound=[];try{if(fs.existsSync(at('score.py'))||fs.existsSync(at('score.wav')))sound=['-ss',String(first/fps),...music(s,film)]}catch{console.log('score.py failed, so this preview is silent')}
+ ff([...input,...sound,...(sound.length?['-af','volume=-3dB,apad','-c:a','aac','-t',String(b-first/fps)]:[]),'-c:v','libx264','-crf','24','-pix_fmt','yuv420p','-vf','scale=trunc(iw/2)*2:trunc(ih/2)*2','preview.mp4']);
  ff([...input,'-vf',`select=not(mod(n\\,${each})),scale=320:-2,tile=8x${rows}`,'-frames:v','1','-fps_mode','vfr','motion.jpg']);
  const low=ms*film.frames/WORKERS/60000;console.log(`${at('motion.jpg')}: ${fps/each} a second from ${a}, left to right\n${at('preview.mp4')}\none full frame takes ${(ms/1000).toFixed(2)}s, so the full render should take about ${low<1?'a minute':Math.ceil(low)+' to '+Math.ceil(low*2)+' minutes'}`);
 }

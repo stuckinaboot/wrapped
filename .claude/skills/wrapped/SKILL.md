@@ -11,7 +11,7 @@ Make a short film, about a minute, that someone would send to a friend. You're t
 
 ## If you're reading this on the web
 
-Skip this if the skill's other files are next to this one. Otherwise download the whole folder first, because you need its scripts too, and work from the copy:
+Skip this if the skill's other files are next to this one. Otherwise download the whole folder first, because you need its scripts too. Then work from the copy, starting with its `SKILL.md`, which may be newer than this page:
 
 ```sh
 S=$(mktemp -d) && curl -fsSL https://github.com/stuckinaboot/wrapped/archive/refs/heads/main.tar.gz | tar -xz -C "$S" --strip-components=4 wrapped-main/.claude/skills/wrapped && echo "$S"
@@ -50,7 +50,7 @@ Everything else here is advice.
 4. **Write the captions.** Read [clarity](references/clarity.md) first. Call the film "[Subject] Wrapped", such as "World Cup Wrapped" or "Biscuit Wrapped", unless the user wants another name. Use that name wherever the film shows its title, too. A minute holds about ten captions, title included, and one with two sentences counts as two. Run up to 90 seconds rather than rush them.
 5. **Make it.** `node $S/scripts/film.cjs setup $W`, then write `$W/story.json` and `$W/scene.js`, plus `$W/score.py` for music. [Tool](references/tool.md) explains the parts. [Graphics](references/graphics.md) helps you choose between Three.js, canvas, shaders and others, and covers real photos and video. Draw stills early and often: `film.cjs stills $W`, then look at `$W/sheet.jpg`. Then `film.cjs preview $W` shows the motion.
 6. **Check it.** `python3 $S/scripts/check.py $W/story.json`, inside the project if there is one. It catches slips, not meaning, so reread every caption as a stranger would, and list anything you worked out yourself rather than read.
-7. **Show it to fresh eyes.** You know what everything means, so you can't judge whether it's clear. Do the [cold viewing](references/clarity.md) on the preview and fix what it finds. Look at one full-size frame per scene too, and settle every word now: fixing them after the full render means doing it twice. If the user chose to review, show them the captions and stills now and wait for their OK. Otherwise carry on.
+7. **Show it to fresh eyes.** You know what everything means, so you can't judge whether it's clear. Do the [cold viewing](references/clarity.md) on the preview and fix what it finds. Look at one full-size frame per scene too, and settle every word now: fixing them after the full render means doing it twice. If the user chose to review, show them the captions, stills and preview now and wait for their OK. Do the same for a film about [a real person](references/facts.md#a-person-with-public-work) you looked up, even if they said to just make it. Otherwise carry on.
 8. **Finish.** `film.cjs render $W`, `film.cjs encode $W`, then look through the finished film. Ask the user to listen before they share it, since you can't. Send `film.mp4`. If they haven't seen the captions, list them, with anything you worked out, left out or weren't sure of. If you can publish pages, publish `$W/page/` privately and let the user decide who sees it. If `$W` is temporary, offer to keep the story, scene and score somewhere lasting.
 
 ## The opening question
@@ -63,7 +63,13 @@ Ask once, at the very start, and wait for the answer:
 
 Make it easy to answer in a word: "go" means all the defaults. Skip what their request already answers: "surprise me" is just make it, "make it quick" is Quick, "movies in 2026" is that calendar year. If nothing is left to ask, start.
 
-Add to the same message only what you can't settle yourself: the angle, if a topic is very broad, the [details only they know](references/facts.md#from-memory), if it's about their own life, along with any photos or clips they'd like in it, any tools you need to install, and any yes you need to use something private. If nobody is there to answer, use the defaults, pick the angle, leave the private things out, and say so at the end. If the film can't be made without details only they know, stop there instead of making them up. A plain "go" isn't a yes to using something private.
+Add to the same message only what applies and you can't settle yourself:
+
+- The angle, if a topic is very broad.
+- Photos or clips, if it's about a person or their own life, and the [details only they know](references/facts.md#from-memory).
+- One OK for everything that needs it: tools to install, a fresh assistant to check the film if your setup lets you start one only when asked, and anything private you'd use.
+
+If nobody is there to answer, use the defaults, pick the angle, leave the private things out, and say so at the end. If the film can't be made without details only they know, stop there instead of making them up. A plain "go" isn't a yes to using something private.
 
 After that, don't stop to ask unless you can't go on without them, or you find you need a yes for something private and the film doesn't work without it.
 

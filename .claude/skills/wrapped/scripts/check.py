@@ -56,12 +56,38 @@ def without_dates(text, sourced, as_of):
         return " " if sourced or date.isoformat() == as_of else m.group(0)
     return re.sub(FULL_DATE, drop, text, flags=re.I)
 
+SMALL = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split())}
+TENS = {w: 10 * i for i, w in enumerate("twenty thirty forty fifty sixty seventy eighty ninety".split(), 2)}
+UNDER_100 = rf"(?:(?:{'|'.join(TENS)})(?:[- ](?:{'|'.join(list(SMALL)[1:10])}))?|{'|'.join(sorted(SMALL, key=len, reverse=True))})"
+BIG = "thousand|million|billion|trillion"
+# "one" and "a" count only before a unit: "one million", not "one of them". "Billions" means at least two of them.
+WORDS = rf"\b(?:(?P<many>(?:(?:tens|dozens|hundreds|thousands) of )?(?:dozens|hundreds|thousands|millions|billions|trillions))|(?P<a>an?|{UNDER_100})(?P<unit> dozen| hundred)?(?: and (?P<rest>{UNDER_100}))?(?P<big> (?:{BIG}))?)\b"
+
+def in_digits(m):
+    """'twenty-four' as '24', 'three hundred' as '300', 'two million' as '2 million', 'billions' as 'over 2 billion'. None if it isn't a figure."""
+    if m["many"]:
+        *size, unit = m["many"].lower().split(" of ")
+        n = {"tens": 20, "dozens": 24, "hundreds": 200, "thousands": 2000}
+        return f"over {n[size[0]] if size else 2} {unit[:-1]}" if unit[:-1] in UNITS else f"over {n[unit]}"
+    first = m["a"].lower()
+    if first in ("a", "an", "one", "zero") and not (m["unit"] or m["big"]):
+        return None
+    small = lambda w: sum(TENS.get(p, SMALL.get(p, 0)) for p in re.split(r"[- ]", w.lower()))
+    n = (1 if first in ("a", "an") else small(first)) * {" dozen": 12, " hundred": 100}.get((m["unit"] or "").lower(), 1)
+    return f"{n + small(m['rest'])}{m['big'] or ''}" if m["rest"] and m["unit"] else f"{n}{m['big'] or ''}" + (f" and {m['rest']}" if m["rest"] else "")
+
+def digits(text):
+    return re.sub(WORDS, lambda m: in_digits(m) or m.group(0), text, flags=re.I)
+
 def as_number(text):
+    text = digits(text)
+    if not re.search(NUMBER, text):
+        sys.exit(f"\"{text}\" is listed as a figure, but there's no number in it")
     return float(re.search(NUMBER, text).group(0).replace(",", ""))
 
 def fair(value, actual):
     """Does the wording match the real number? 'More than'/'+' must not exceed it, 'nearly' must not be below it."""
-    n, low = as_number(value), value.lower()
+    n, low = as_number(value), digits(value).lower()
     size = UNITS.get((re.search(NUMBER + r"\s*([a-z]*)", low).group(1)), 1)
     if actual >= size / 2 and size > 1:  # "$640 million" may be backed by 641059523 or by 641.06
         actual /= size
@@ -134,7 +160,7 @@ def check(path):
     if any(not isinstance(link, str) for card in cards for link in card.get("sources", [])):
         sys.exit("sources must be a plain list of links: \"sources\": [\"https://...\"]. \"primary\": true goes on the card.")
     text = " | ".join([story["title"], str(story.get("period", "")), story.get("tagline", ""), story.get("description", ""), story.get("credit", ""), *map(shown, cards)])
-    found = [f"{label}: {m.group(0)}" for label, rx in {**(EXPOSED if topic and not (anonymous or personal) else PRIVATE), **(ANONYMOUS if anonymous or personal else {}), **(PERSONAL if personal else {}), **(TOPIC if topic else {})}.items() for m in re.finditer(rx, text, re.I)]
+    found = [f"{label}: {m.group(0)}" for label, rx in {**(EXPOSED if topic and not anonymous else PRIVATE), **(ANONYMOUS if anonymous or personal else {}), **(PERSONAL if personal else {}), **(TOPIC if topic else {})}.items() for m in re.finditer(rx, text, re.I)]
     for card in cards:
         facts = [*([card["stat"]] if card.get("stat") else []), *card.get("facts", [])]
         for f in facts:
@@ -147,10 +173,13 @@ def check(path):
         for name in story.get("names", []):
             plain = re.sub(re.escape(name), "", plain, flags=re.I)
         plain = without_dates(plain, card.get("sources"), story.get("asOf"))
+        for m in re.finditer(WORDS, plain, re.I):
+            if in_digits(m) and as_number(m.group(0)) not in backed:
+                found.append(f"number with nothing behind it: {m.group(0)}")
         dated = lambda n: re.fullmatch(YEAR, n) and card.get("sources")  # a year on a sourced card is a date
         found += [f"number with nothing behind it: {n}" for n in re.findall(NUMBER, plain) if as_number(n) not in backed and not dated(n) and not (card.get("claim") is False and n in str(story.get("period", "")))]
-    if topic and (anonymous or personal):
-        found.append("topic can't be combined with anonymous or personal: choose one")
+    if topic and anonymous:
+        found.append("topic can't be combined with anonymous: choose one")
     found += [f"private-looking link: {hide(link)}" for link in [*(l for card in cards for l in card.get("sources", [])), *story.get("images", [])] if private_link(link)]
     if topic:
         found += topic_gaps(story, cards)

@@ -28,4 +28,5 @@ If the user wants a film that doesn't identify the project, set `"anonymous": tr
 | Totals, streaks, the busiest month | Quotes, chat titles, exact dates, including ones a picture gives away |
 | Broad themes: writing, learning, building, planning | Health, money, relationships, work trouble, beliefs, other people |
 | A theme the user picked themselves | Anything you inferred about them |
+| For someone with public work: that work | Everything else about them |
 | Photos and clips they gave you | What's in the background: addresses, number plates, screens, documents. Mention anyone else whose face is clear, especially children |

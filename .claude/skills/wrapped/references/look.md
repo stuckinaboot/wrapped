@@ -40,6 +40,7 @@ What tends to separate a film from a slideshow:
 - **Type is part of the picture.** A typeface that suits the subject, few words, time to read them, clear of anything that moves behind them. Keep each caption fully in view and still enough to read for about 2.5 seconds, longer if it has a number.
 - **Numbers become pictures.** 81 bears on a hill beat "81".
 - **If each mark is one thing, prove it.** Count them in code, and check that none hide or merge.
+- **Check what's easy to miss.** Something hidden is really hidden until its reveal, light and effects don't cross the words, and plants, animals, buildings and weather belong to the real place.
 - **Music follows the cuts**, builds, and lands its ending.
 - **A last image worth pausing on.** It will be the thumbnail.
 

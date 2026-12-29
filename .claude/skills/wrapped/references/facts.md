@@ -8,7 +8,7 @@ The repo, the export or the file the user gave you is enough for most films, exc
 |---|---|
 | **Project** | Fine for public facts about this project: its live site, package downloads, GitHub, chain data. Go to the source itself. A web search can help find it, but a number from an article or a search result isn't a source. |
 | **Topic** | Yes, that's where the facts are. Open the pages; see below. |
-| **Person** | Don't. Use only what they gave you, and don't look them up. |
+| **Person** | Don't. Use only what they gave you, and don't look them up. The one exception is [a person with public work](#a-person-with-public-work). |
 | **Anonymous project** | Don't, unless the user agrees: a lookup can reveal the project. |
 
 
@@ -40,6 +40,15 @@ Some subjects exist only in the user's head: their dog's year, a trip, a baby's 
 - **Never make anything up:** no invented events, dates, numbers, breeds or quirks. "In spring" is better than a guessed day. If the picture has to show something they didn't mention, such as the dog's colour, keep it plain.
 - **Few details make a shorter film,** not a padded one. One small, true thing is worth more than a general line that fits anyone.
 - Their word is the source. Write "told by the user" as the `source` of a number.
+
+## A person with public work
+
+If the user asks for a film about someone known for their work, such as a scientist, an artist or an athlete, you can look up that work.
+
+- **Be sure it's them.** Names repeat, so match at least two things, such as their field and their own site. If you can't, ask.
+- **Only what they published or did professionally.** Leave out home, family, health, whereabouts and anything they didn't make public themselves, even if it's easy to find. If all you find is private life, stop and tell the user.
+- **The user sees the captions before the full render,** in every mode. If nobody is there, finish it, keep it private and say it still needs their OK.
+- Set both `topic` and `personal`, so the check looks at sources and privacy.
 
 ## Find the numbers
 
