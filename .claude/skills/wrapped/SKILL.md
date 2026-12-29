@@ -22,7 +22,7 @@ If that's blocked, `git clone --depth 1 https://github.com/stuckinaboot/wrapped`
 ## What great looks like
 
 - **It could only be about this subject.** Swap the title for another and it should stop making sense.
-- **It has one visual idea** that grows from the first shot to the last, not a series of slides.
+- **It has one visual idea** that grows from the first shot to the last, not a series of slides. It needs no introduction: people learn it from the first real moment.
 - **The words are about the subject, never the style.** No caption introduces, explains or justifies the picture. If it needs that, find a better picture. The one exception is a few words on what a mark counts, when people need it to read a number.
 - **It makes one point.** You can say it in a sentence before you draw anything, and every scene builds to it. A list of highlights isn't a point, however good it looks. A viewer comes away with that, and one thing they didn't know.
 - **A stranger gets it.** Someone who has never heard of the subject can say afterwards what it is and what happened.
