@@ -25,6 +25,7 @@
 | `tone` | `bright` or `quiet`. |
 | `personal`, `anonymous`, `topic` | Turns on stricter checks. |
 | `asOf`, `sources`, `primary`, `claim` | Topics: the date you checked, a list of links for each card (`"sources": ["https://..."]`), `"primary": true` if a link is where the number comes from, and `"claim": false` for a card that states no fact. |
+| `images` | Links to where real pictures and clips came from. A topic's page lists them. |
 | `poster` | Second to use as the thumbnail. |
 
 Words your scene draws from anywhere else, such as labels on an axis, aren't checked. Check those yourself. `credit` is optional small print for the last shot; make sure it can be read.
@@ -32,6 +33,7 @@ Words your scene draws from anywhere else, such as labels on an axis, aren't che
 ## Commands
 
 - `film.cjs setup $W [npm packages]` makes the folder and never overwrites your files. Fonts are easiest this way: `setup $W @fontsource/fraunces` also copies the files and licence into `brand/`.
+- `film.cjs clip $W dog.mp4 [3-8]` turns a video, or those seconds of it, into frames the scene can draw. Do it after setting `fps` and `size`.
 - `film.cjs stills $W [seconds ...]` draws moments at half size into `$W/sheet.jpg`. It takes seconds, so use it constantly.
 - `film.cjs preview $W [12-18]` draws the film small at 12 frames a second into `preview.mp4`, with a sheet of its motion in `motion.jpg`, and says how long the full render should take. Name a short range around fast moments to see every other frame. Do this before the full render: it shows what stills miss, like captions sliding off, pops and empty seconds.
 - `film.cjs render $W` draws every frame. Run it in the background. It resumes if interrupted, but starts over if the film changed.
@@ -39,3 +41,17 @@ Words your scene draws from anywhere else, such as labels on an axis, aren't che
 - `film.cjs encode $W` adds the music and writes `$W/page/`: `film.mp4` under 30 MB, `poster.jpg`, `index.html` and any font. It takes one to three minutes.
 
 Extra data for the scene, such as a list of runs, goes in `$W/scene/`.
+
+## Photos and clips
+
+Put photos in `$W/scene/`. JPEG, PNG, WebP and AVIF load as they are, the right way up. Convert iPhone HEIC photos to JPEG first. `<video>` doesn't work here, so run `clip` on each video: it writes numbered frames to `scene/clips/<name>/`, and its sound beside them as `<name>.wav` for `score.py` to mix in.
+
+```js
+const pic=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(Error('missing '+src));i.src=src});
+const beach=await pic('scene/beach.jpg'); // photos: load once, before ready
+// a clip of `count` frames that starts at second `start`: load each frame inside frame(t)
+const clip=(name,start,count,t)=>pic(`scene/clips/${name}/${String(Math.min(count-1,Math.max(0,Math.round((t-start)*FPS)))).padStart(5,'0')}.jpg`);
+X.drawImage(await clip('dog',12,96,t),x,y,w,h);
+```
+
+In Three.js, draw them on a canvas and use that as the texture. Shrink a large photo onto a canvas once and reuse it, rather than scaling it on every frame.

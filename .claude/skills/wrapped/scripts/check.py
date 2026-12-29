@@ -151,7 +151,7 @@ def check(path):
         found += [f"number with nothing behind it: {n}" for n in re.findall(NUMBER, plain) if as_number(n) not in backed and not dated(n) and not (card.get("claim") is False and n in str(story.get("period", "")))]
     if topic and (anonymous or personal):
         found.append("topic can't be combined with anonymous or personal: choose one")
-    found += [f"private-looking link: {hide(link)}" for card in cards for link in card.get("sources", []) if private_link(link)]
+    found += [f"private-looking link: {hide(link)}" for link in [*(l for card in cards for l in card.get("sources", [])), *story.get("images", [])] if private_link(link)]
     if topic:
         found += topic_gaps(story, cards)
     if anonymous and not in_repo():

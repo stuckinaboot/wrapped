@@ -1,10 +1,11 @@
 // Turns a scene into a film. It knows nothing about how the film looks.   See ../SKILL.md
 const USAGE=`film.cjs setup   <workdir> [npm packages ...]  make a work folder; fonts from @fontsource are copied to brand/
+film.cjs clip    <workdir> <video> [from-to]    turn a video, or these seconds of it, into frames the scene can draw
 film.cjs stills  <workdir> [seconds ...]       draw single moments and a contact sheet
 film.cjs preview <workdir> [from-to]           draw a small, rough version to judge the motion, and time the real one
 film.cjs render  <workdir> [from-to ...]       draw every frame, or only these seconds, like 12-18
 film.cjs encode  <workdir>                     add music, write the film and its page`;
-const http=require('http'),fs=require('fs'),os=require('os'),path=require('path'),{spawn,execFileSync}=require('child_process');
+const http=require('http'),fs=require('fs'),os=require('os'),path=require('path'),crypto=require('crypto'),{spawn,execFileSync}=require('child_process');
 const [,,cmd,dir,...args]=process.argv,WORKERS=Math.max(1,Math.min(16,os.cpus().length,Math.floor(os.totalmem()/1.5e9)));
 if(!cmd||!dir){console.error(USAGE);process.exit(2)}
 const wd=path.resolve(dir),skill=path.join(__dirname,'..'),at=(...p)=>path.join(wd,...p),frame=i=>at('frames',String(i).padStart(5,'0')+'.jpg');
@@ -66,6 +67,28 @@ async function browser(width,use){
   await use(async t=>Buffer.from(await p.evaluate(t=>frame(t),t),'base64'));
  }finally{await b.close();srv.close()}
 }
+// The browser can't decode every video, and seeking isn't exact, so a clip becomes one picture per film frame.
+function clip(){
+ const [src,span]=args;if(!src)fail(USAGE);const file=path.resolve(src);if(!fs.existsSync(file))fail('no such file: '+file);
+ let story={};try{story=JSON.parse(fs.readFileSync(at('story.json'),'utf8'))}catch{}
+ const fps=story.fps??24,max=Math.max(...(story.size??[1920,1080]));
+ const info=JSON.parse(execFileSync('ffprobe',['-v','error','-show_streams','-show_format','-of','json',file],{encoding:'utf8'}));
+ const v=info.streams.find(s=>s.codec_type==='video'),total=Number(info.format.duration);if(!v||!(total>0))fail('not a video: '+file);
+ const [a,b]=span?span.split('-').map(Number):[0,total];if(!(a>=0&&b>a&&a<total))fail(`seconds look like 3-8, up to ${total.toFixed(1)}`);
+ if(b-a>60)fail(`that's ${Math.round(b-a)} seconds. Name the part you need, like 3-8`);
+ const name=path.parse(file).name.replace(/[^\w-]+/g,'-').replace(/^-+|-+$/g,'')||'clip',out=path.join('scene','clips',name);
+ const hdr=/smpte2084|arib-std-b67/.test(v.color_transfer??''),can=hdr&&/ zscale /.test(execFileSync('ffmpeg',['-hide_banner','-filters'],{encoding:'utf8',stdio:['ignore','pipe','ignore']}));
+ if(hdr&&!can)console.log('this is an HDR video and this ffmpeg has no zscale, so its colours will look washed out: correct them in the scene');
+ const matrix=can||/709/.test(v.color_space??'')||(!v.color_space&&Math.min(v.width,v.height)>=720)?'bt709':'auto';
+ const vf=[`fps=${fps}`,...(can?['zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=mobius:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p']:[]),
+  `scale='min(1,${max}/max(iw,ih))*iw':-2:in_color_matrix=${matrix}:out_color_matrix=bt601:out_range=pc`,'format=yuvj420p'].join(',');
+ fs.rmSync(at(out),{recursive:true,force:true});fs.mkdirSync(at(out),{recursive:true});
+ const cut=['-ss',String(a),'-t',String(b-a),'-i',file];
+ ff([...cut,'-map','0:v:0','-vf',vf,'-start_number','0','-q:v','2','-map_metadata','-1',path.join(out,'%05d.jpg')]);
+ const n=fs.readdirSync(at(out)).length;if(!n)fail('no frames came out of '+file);
+ const sound=info.streams.some(s=>s.codec_type==='audio');if(sound)ff([...cut,'-map','0:a:0','-ac','2','-ar','44100','-map_metadata','-1',out+'.wav']);
+ console.log(`${out}/00000.jpg to ${String(n-1).padStart(5,'0')}.jpg: ${n} frames at ${fps} a second${sound?`\n${out}.wav: its sound, for score.py to mix in if it helps`:''}`);
+}
 async function stills(){
  const {film}=load(),ts=args.length?args.map(Number):[...Array(10)].map((_,i)=>+((i+.5)*film.seconds/10).toFixed(1));
  if(ts.some(t=>!(t>=0&&t<=film.seconds)))fail(`stills: seconds from 0 to ${film.seconds}`);
@@ -104,7 +127,7 @@ const drawn=film=>{let n=0;for(let i=0;i<film.frames;i++)n+=fs.existsSync(frame(
 async function render(){
  const {film}=load(),spans=readSpans(args,film);
  // Resumes after an interruption. A changed film starts over, unless you name the seconds that changed.
- const key=[at('story.json'),at('scene.js'),...files(at('scene')),...files(at('brand'))].map(f=>fs.readFileSync(f,'base64')).join('\n'),stamp=at('frames','.key');
+ const key=[at('story.json'),at('scene.js'),...files(at('scene')),...files(at('brand'))].reduce((h,f)=>h.update(f+'\0').update(fs.readFileSync(f)),crypto.createHash('sha256')).digest('hex'),stamp=at('frames','.key');
  const changed=fs.existsSync(at('frames'))&&(!fs.existsSync(stamp)||fs.readFileSync(stamp,'utf8')!==key);
  if(spans.length){for(let i=0;i<film.frames;i++)if(inSpans(spans,i/film.fps))fs.rmSync(frame(i),{force:true})}
  else if(changed)fs.rmSync(at('frames'),{recursive:true});
@@ -123,7 +146,7 @@ function sourceList(s){
  const link=u=>`<a href="${esc(u)}" rel="noopener">${esc(new URL(u).hostname.replace(/^www\./,''))}</a>`,isLink=u=>/^https?:\/\/[^\s/]+\./.test(u);
  const said=c=>[c.stat?`${c.stat.value} ${c.stat.label}`:c.lines.join(' '),c.sub].filter(Boolean).map(x=>/[.?!]$/.test(x)?x:x+'.').join(' ');
  const row=c=>`<li>${esc(said(c))} ${c.sources.filter(isLink).map(link).join(', ')}</li>`;
- return`<details><summary>Sources, as of ${esc(s.asOf)}</summary><ul>${cards(s).filter(c=>c.sources?.length).map(row).join('')}</ul></details>`;
+ return`<details><summary>Sources, as of ${esc(s.asOf)}</summary><ul>${cards(s).filter(c=>c.sources?.length).map(row).join('')}${s.images?.length?`<li>Pictures and clips: ${s.images.filter(isLink).map(link).join(', ')}</li>`:''}</ul></details>`;
 }
 function music(s,film){
  if(fs.existsSync(at('score.py')))execFileSync('python3',[at('score.py'),at('score.wav'),s.tone??'bright'],{stdio:'inherit',cwd:wd});
@@ -144,6 +167,6 @@ function encode(){
  if(st.font)fs.copyFileSync(at(st.font),at('page/font.woff2'));
  console.log(at('page'),(fs.statSync(at('page/film.mp4')).size/1e6).toFixed(1)+' MB');
 }
-const run={setup,stills,preview,render,encode,worker:()=>worker(Number(args[0]),JSON.parse(args[1]))}[cmd];
+const run={setup,clip,stills,preview,render,encode,worker:()=>worker(Number(args[0]),JSON.parse(args[1]))}[cmd];
 if(!run){console.error(USAGE);process.exit(2)}
 Promise.resolve(run()).catch(e=>fail(e.message));

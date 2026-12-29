@@ -35,7 +35,7 @@ Only read exports that belong to the user. If the data covers part of the year, 
 
 ## From memory
 
-Some subjects exist only in the user's head: their dog's year, a trip, a baby's first year. If they gave no details, ask for them in the opening message: three to five memories, roughly when each happened, what the subject looks like, and any names to use. Make it easy: rough dates and half sentences are fine, and so are photos or notes.
+Some subjects exist only in the user's head: their dog's year, a trip, a baby's first year. If they gave no details, ask for them in the opening message: three to five memories, roughly when each happened, what the subject looks like, and any names to use. Make it easy: rough dates and half sentences are fine, and so are photos, clips or notes.
 
 - **Never make anything up:** no invented events, dates, numbers, breeds or quirks. "In spring" is better than a guessed day. If the picture has to show something they didn't mention, such as the dog's colour, keep it plain.
 - **Few details make a shorter film,** not a padded one. One small, true thing is worth more than a general line that fits anyone.

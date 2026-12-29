@@ -19,7 +19,7 @@ If the user wants a film that doesn't identify the project, set `"anonymous": tr
 |---|---|
 | What happened, with a source for each claim | Rumours, predictions, your own opinion |
 | Disputed things, said as disputed | One side's words for the other |
-| Public figures, for what they did in public | Private people, victims' names, graphic detail |
+| Public figures, for what they did in public | Private people, victims' names or pictures, graphic detail |
 
 **People**
 
@@ -28,3 +28,4 @@ If the user wants a film that doesn't identify the project, set `"anonymous": tr
 | Totals, streaks, the busiest month | Quotes, chat titles, exact dates, including ones a picture gives away |
 | Broad themes: writing, learning, building, planning | Health, money, relationships, work trouble, beliefs, other people |
 | A theme the user picked themselves | Anything you inferred about them |
+| Photos and clips they gave you | What's in the background: addresses, number plates, screens, documents. Mention anyone else whose face is clear, especially children |

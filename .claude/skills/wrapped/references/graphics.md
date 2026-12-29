@@ -27,6 +27,14 @@ Times are from a 4-core machine with no GPU. Mixing works well: a shader sky beh
 - **Flicker.** Thin lines and tiny distant detail shimmer in motion. Draw larger and shrink, or thicken and fade them.
 - **Text.** Draw captions on a 2D canvas, either over the picture or as a texture on something in it: painted on grass, printed on a shoe. The second looks better, but hold the camera still while people read.
 
-## Pictures and models
+## Pictures, photos and video
 
-Drawing it in code keeps it original and free of rights questions. If you use an image, font, model or music file, check that its licence allows sharing and note where it came from. If you can generate images, keep one style throughout, and never pass off a generated picture as a photo of a real event.
+Each scene can use real photos and clips, ones you make up, or a mix: pick whatever serves it best. If the user says which they want, do that.
+
+- **Real ones hit hardest when the subject is theirs,** like their own dog, or when people would know it on sight, like a film's poster. Made-up ones can show what nobody photographed.
+- **Build them into the film's world.** A photo pinned to a wall or a clip on a cinema screen belongs. A row of full-screen photos is a slideshow. Match the light, grain and colour around them.
+- **Real means real.** Check at the source that each shows the right person, place and date. Don't alter what real people look like or do. Never let a made-up or generated picture pass for a real photo or footage: draw it so nobody could mistake it, or say so on screen.
+- **Finding them:** take them from openly published pages, such as an archive, a press page or a trailer, at the largest size. List where each came from in `images` in `story.json`. If others own any, tell the user once, when you hand over the film, that a post using them could be taken down. Whether to use them is the user's choice.
+- **Fonts, models and music** need a licence that allows sharing.
+
+[Tool](tool.md#photos-and-clips) shows how to load them.

@@ -20,6 +20,8 @@ Read https://github.com/stuckinaboot/wrapped and make a wrapped of the World Cup
 
 **What can I wrap?** Anything. Your AI looks up topics like the World Cup on the web. For a GitHub repo, give it the link. For something of your own, like your dog's year, tell it a few memories and roughly when they happened.
 
+**Can it use real photos and videos?** Yes. Your AI picks real or made-up images, whichever suits each scene. Tell it if you'd rather have one or the other, or give it your own photos and clips.
+
 **What timeframe does it cover?** The past year, unless you say otherwise. You can just write "movies in 2024".
 
 **How long does it take?** Usually about 20 minutes. Ask for a quick one and it's about 10. Ask for a full one and it adds more detail, and can take up to 40. You can go as high quality as you want: just tell your AI. It takes longer and may cost more, so give it a limit if you have one.
