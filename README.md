@@ -49,7 +49,7 @@ Everything is in [`.claude/skills/wrapped`](.claude/skills/wrapped). `SKILL.md` 
 
 ## Behind the scenes
 
-Your AI often uses tools like Node, Playwright and ffmpeg to draw the film and put it together. It takes care of those itself, so there's nothing for you to install by hand. It may just ask for your OK first.
+Your AI often uses tools like Node, Playwright and ffmpeg to draw the film and put it together. It takes care of those itself, so there's nothing for you to manually install. It may just ask for your OK first.
 
 <details>
 <summary><b>For developers: keep it installed as a skill</b></summary>
