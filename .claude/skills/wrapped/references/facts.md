@@ -18,7 +18,7 @@ Never put anything private in a search or a web address: names, emails, chat tit
 
 Both scripts take any range of 12 days or more: `2026`, `2025-06..2026-03`, `2024..2026`, or `2025-06..` up to today. For the past year, start the day after this date last year: on 14 March 2026, that's `2025-03-15..`. They print totals and the shape of the period in 12 parts.
 
-**A project.** `python3 $S/scripts/history.py 2026 > $W/private-stats.txt`, run inside the repo. If it warns about a shallow clone, fetch the history it names and rerun. Read all the commit titles; the themes are in there. Read its list of folders too: if the repo also holds side projects, leave their folders out of the count: `history.py 2026 playground experiments`.
+**A project.** `python3 $S/scripts/history.py 2026 > $W/private-stats.txt`, run inside the repo. If it warns about a shallow clone, fetch the history it names and rerun. Read all the commit titles; the themes are in there. Look at the repo's folders too: if it also holds side projects, leave their folders out of the count: `history.py 2026 playground experiments`. It counts everyone's commits. Add `--by <name>` only if the film is about one person's work, or about work done with an AI: `--by claude` keeps commits it wrote or is credited in. For a repo given as a link, `git clone --filter=blob:none` it outside any repo first.
 
 **A year with AI.** `python3 $S/scripts/activity.py 2026 <export> --tz <their time zone>`
 
