@@ -95,4 +95,4 @@ Please don't add private data, or fonts, pictures or music you don't have the ri
 
 ## License
 
-[MIT](LICENSE). Do what you like with it.
+Free and open source under the [MIT license](LICENSE), provided as is, with no warranty. Use it at your own discretion. You're responsible for the films you make and share. Not affiliated with Spotify.
