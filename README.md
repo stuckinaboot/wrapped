@@ -2,7 +2,7 @@
 
 Make a Wrapped of anything. It's like Spotify Wrapped, but for whatever you like: the World Cup, movies, the Epstein files, your dog's year, or a GitHub repo. You get a short film, about a minute long, with its own look and its own music.
 
-It's free and open source.
+It's free and open source. See one at [projectwrapped.com](https://projectwrapped.com).
 
 ## Make one
 
@@ -32,7 +32,7 @@ Read https://github.com/stuckinaboot/wrapped and make a wrapped of the World Cup
 
 ## Get featured
 
-Made one you like? Post it on X, YouTube or anywhere else and tag [@AspynPalatnick](https://x.com/AspynPalatnick), or send it there directly. Favorites may be featured on the Project Wrapped website.
+Made one you like? Post it on X, YouTube or anywhere else and tag [@AspynPalatnick](https://x.com/AspynPalatnick), or send it there directly. Favorites may be featured on [projectwrapped.com](https://projectwrapped.com).
 
 ## Help make it better
 
