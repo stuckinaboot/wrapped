@@ -12,7 +12,7 @@ Copy this message, change the last two words to anything you like, and paste it 
 Read https://github.com/stuckinaboot/wrapped and make a wrapped of brown bears
 ```
 
-That's it. There's nothing to set up first. It asks a quick question or two, then makes your film. If your AI is missing a tool it needs, it asks before installing it.
+**That's it. Your AI sets everything up and makes the film for you.** It asks a quick question or two at the start, and checks with you before installing anything.
 
 **Which AI?** One that can run commands, not just chat. Claude Code is the one we've used, and it's in the Claude desktop app under the Code tab. Others, like Codex or Grok Build, should work but haven't been tried yet. If you try one, [tell us how it went](https://github.com/stuckinaboot/wrapped/issues).
 
