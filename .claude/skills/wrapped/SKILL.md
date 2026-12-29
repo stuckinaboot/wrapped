@@ -1,6 +1,6 @@
 ---
 name: wrapped
-description: Make a short cinematic "Wrapped" film with music about anyone's or anything's year, in a style invented for that subject. Works for a repo, product or project, a person's year with Claude, ChatGPT or Claude Code, anything with dates, such as workouts or reading, or any topic in the world, such as brown bears, an election or a war. Covers the past year by default, or any time range. Use when the user asks for a wrapped, year in review or recap film, or wants to change one.
+description: Make a short cinematic "Wrapped" film with music about anyone's or anything's year, in a style invented for that subject. Works for a repo, product or project, a person's year with Claude, ChatGPT or Claude Code, anything with dates, such as your own runs, or any topic in the world, such as the World Cup, movies or the Epstein files. Covers the past year by default, or any time range. Use when the user asks for a wrapped, year in review or recap film, or wants to change one.
 user-invocable: true
 argument-hint: "[what it's about] [time range] [quick | standard | full] | [what to change]"
 ---

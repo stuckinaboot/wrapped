@@ -1,15 +1,15 @@
 # Project Wrapped
 
-Make a Wrapped of anything. It's like Spotify Wrapped, but for whatever you like: a topic, a place, your year of running, or a GitHub project. You get a short film, about a minute long, with its own look and its own music.
+Make a Wrapped of anything. It's like Spotify Wrapped, but for whatever you like: the World Cup, movies, the Epstein files, your own runs, or a GitHub repo. You get a short film, about a minute long, with its own look and its own music.
 
 It's free and open source.
 
 ## Make one
 
-Copy this message, change the last two words to anything you like, and paste it into your AI:
+Copy this message, change "the World Cup" to anything you like, and paste it into your AI:
 
 ```
-Read https://github.com/stuckinaboot/wrapped and make a wrapped of brown bears
+Read https://github.com/stuckinaboot/wrapped and make a wrapped of the World Cup
 ```
 
 **That's it. Your AI sets everything up and makes the film for you.** It asks a quick question or two at the start, and checks with you before installing anything.
@@ -18,7 +18,7 @@ Read https://github.com/stuckinaboot/wrapped and make a wrapped of brown bears
 
 ## Good to know
 
-**What can I wrap?** Anything. Your AI looks up topics on the web. For something of your own, like your running, give it your data.
+**What can I wrap?** Anything. Your AI looks up topics like the World Cup on the web. For a GitHub repo, give it the link. For something of your own, like your runs, give it your data.
 
 **What timeframe does it cover?** The past year, unless you say otherwise. You can just write "movies in 2024".
 
@@ -54,7 +54,7 @@ Your AI often uses tools like Node, Playwright and ffmpeg to draw the film and p
 <details>
 <summary><b>For developers: keep it installed as a skill</b></summary>
 
-You don't need this to make a film. It's for people who want to type `/wrapped brown bears` any time, without pasting the message. With [Node](https://nodejs.org) installed, run:
+You don't need this to make a film. It's for people who want to type `/wrapped the World Cup` any time, without pasting the message. With [Node](https://nodejs.org) installed, run:
 
 ```
 npx skills add stuckinaboot/wrapped -g
@@ -64,9 +64,9 @@ It asks which AI to add it to. You can also copy the [`.claude/skills/wrapped`](
 
 | AI | Put the folder at | Then type |
 |---|---|---|
-| Claude Code | `~/.claude/skills/wrapped` | `/wrapped brown bears` |
-| Codex | `~/.agents/skills/wrapped` | `$wrapped brown bears` |
-| Grok Build | `~/.grok/skills/wrapped` | `/wrapped brown bears` |
+| Claude Code | `~/.claude/skills/wrapped` | `/wrapped the World Cup` |
+| Codex | `~/.agents/skills/wrapped` | `$wrapped the World Cup` |
+| Grok Build | `~/.grok/skills/wrapped` | `/wrapped the World Cup` |
 
 You can add a time range and a speed: `/wrapped my-runs.csv 2025-06..2026-03 quick`. In a project's folder, `/wrapped` alone makes a film about that project.
 
