@@ -1,97 +1,85 @@
 # Project Wrapped
 
-Spotify Wrapped, but for anything.
+Make a Wrapped of anything. It's like Spotify Wrapped, but for whatever you like: a topic, a place, your year of running, or a GitHub project. You get a short film, about a minute long, with its own look and its own music.
 
-`/wrapped` is a free, open source skill for AI agents. Tell it a subject and it makes a short film about that subject's year, about a minute long, with original music and a look invented for it.
+It's free and open source.
 
-It works for a GitHub repo, your year of running, a person, a place, or any topic in the world.
+## Make one
 
-```
-/wrapped                          the project you're in, over the past year
-/wrapped movies in 2026
-/wrapped brown bears
-/wrapped my-runs.csv 2025
-/wrapped the World Cup quick
-```
-
-## Install
-
-```bash
-npx skills add stuckinaboot/wrapped -g
-```
-
-This uses the open source [skills](https://github.com/vercel-labs/skills) installer, which asks which agent to install it for. Leave out `-g` to install it only in the project you're in.
-
-To install by hand, copy the [`.claude/skills/wrapped`](.claude/skills/wrapped) folder to where your agent looks for skills:
-
-| Agent | Folder | Start it with |
-|---|---|---|
-| Claude Code | `~/.claude/skills/wrapped` | `/wrapped` |
-| Codex | `~/.agents/skills/wrapped` | `$wrapped` |
-| Grok Build | `~/.grok/skills/wrapped` | `/wrapped` |
-
-So far it has only been used to make films in Claude Code. The folders for the others come from their own docs. If you try one, please [open an issue](https://github.com/stuckinaboot/wrapped/issues) and say how it went.
-
-### What it needs
-
-The film is drawn on your own computer, so your agent has to be able to run commands there. You need:
-
-- [Node](https://nodejs.org)
-- Playwright with Chromium: `npm install -g playwright && npx playwright install chromium`
-- [ffmpeg](https://ffmpeg.org)
-- Python 3 with numpy
-
-You can also ask your agent to install what's missing.
-
-## Use it
+Copy this message, change the last two words to anything you like, and paste it into your AI:
 
 ```
-/wrapped <subject> [time range] [quick | standard | full]
+Read https://github.com/stuckinaboot/wrapped and make a wrapped of brown bears
 ```
 
-The time range is the past year, meaning the 12 months up to today, unless you give another, such as `2024` or `2025-06..2026-03`.
+It asks a quick question or two, then makes your film.
 
-It starts with one short question: should it just make the film or let you review along the way, what timeframe, and how fast? Say "go" for the defaults: just make it, the past year, standard speed. If your request already says, it won't ask.
+**Which AI?** One that can run commands, not just chat. Claude Code is the one we've used, and it's in the Claude desktop app under the Code tab. Others, like Codex or Grok Build, should work but haven't been tried yet. If you try one, [tell us how it went](https://github.com/stuckinaboot/wrapped/issues).
 
-| | What you get | Roughly |
-|---|---|---|
-| **Quick** | One simple picture, two to five things | 10 minutes |
-| **Standard** (default) | Whatever suits the subject, kept light to draw | 20 minutes |
-| **Full** | As rich as the idea deserves, detailed 3D included | 20 to 40 minutes |
+## Good to know
 
-Those times are from a 4-core machine with no graphics card.
+**What can I wrap?** Anything. Your AI looks up topics on the web. For something of your own, like your running, give it your data.
 
-If you choose to review, you see the captions and some stills before the full film is drawn. If not, you get the finished film and a list of its captions. To change something afterwards, just say what: `/wrapped make the ending slower`.
+**What timeframe does it cover?** The past year, unless you say otherwise. You can just write "movies in 2024".
 
-Listen to the film before you share it. The agent writes the music but can't hear it.
+**How long does it take?** Usually about 20 minutes. Ask for a quick one and it's about 10. Ask for a full one and it adds more detail, and can take up to 40.
 
-## What it aims for
+**What does it ask me?** Whether to just make the film or let you review it along the way, what timeframe to cover, and quick, standard or full. Say "go" and it picks for you: just make it, the past year, standard. It skips anything you've already said. It may also ask before using something private, or which angle to take on a very big topic.
 
-- **One point per film.** It isn't a list of highlights.
-- **True.** The skill tells the agent to check every number at its source, and to label made-up data.
-- **Private things stay private.** It tells the agent what to leave out of films about people and projects. Check the film yourself too before you share it.
+**Can I change it afterwards?** Yes. Just say what: "make the ending slower".
+
+**Will it get everything right?** Not always. It's told to check every number and keep private things out, but AI makes mistakes. Watch the film through, with the sound on, before you share it. Your AI can't hear the music it wrote.
 
 ## Get featured
 
-Made one you like? Post it on X, YouTube or anywhere else and tag [@AspynPalatnick](https://x.com/AspynPalatnick), or send it there directly. Favourites may be featured on the Project Wrapped website.
+Made one you like? Post it on X, YouTube or anywhere else and tag [@AspynPalatnick](https://x.com/AspynPalatnick), or send it there directly. Favorites may be featured on the Project Wrapped website.
 
-## Contribute
+## Keep it installed
 
-Improvements are welcome. Open an issue or a pull request. The most useful ones make every film better:
+You don't need this to make a film. It's for people who want to type `/wrapped brown bears` any time, without pasting the message. With [Node](https://nodejs.org) installed, run:
 
-- **Describe goals, not recipes.** The skill says what great looks like and leaves the agent room to invent. It has no built-in styles.
-- **Fix the cause.** If a film came out badly, change what in the skill led to it, but avoid rules that fit only one film.
-- **Keep it short.** The agent has to read it for every film.
-- **Show it.** Include a film or stills from before and after, and say which agent and speed you used.
+```
+npx skills add stuckinaboot/wrapped -g
+```
+
+It asks which AI to add it to. You can also copy the [`.claude/skills/wrapped`](.claude/skills/wrapped) folder yourself:
+
+| AI | Put the folder at | Then type |
+|---|---|---|
+| Claude Code | `~/.claude/skills/wrapped` | `/wrapped brown bears` |
+| Codex | `~/.agents/skills/wrapped` | `$wrapped brown bears` |
+| Grok Build | `~/.grok/skills/wrapped` | `/wrapped brown bears` |
+
+You can add a time range and a speed: `/wrapped my-runs.csv 2025-06..2026-03 quick`. In a project's folder, `/wrapped` alone makes a film about that project.
+
+## What it needs
+
+The film is drawn wherever your AI runs its commands, on your computer or in the cloud. That needs Node, [ffmpeg](https://ffmpeg.org), Python 3 with numpy, and Playwright with Chromium. If something is missing, ask your AI to install it, or do it yourself. For Playwright, that's:
+
+```
+npm install -g playwright && npx playwright install chromium
+```
+
+## Help make it better
+
+Anyone can suggest a change. Open an issue or a pull request. The best ones improve every film, not just one:
+
+- **Say what great looks like, not how to do it.** The skill has no built-in styles, so every film can look different.
+- **Fix the cause.** If a film came out badly, change what in the skill led to it.
+- **Keep it short.** Your AI reads the instructions for every film.
+- **Show it.** Include a film or pictures from before and after, and say which AI and speed you used.
 
 Please don't add private data, or fonts, pictures or music you don't have the right to share.
 
-| In [`.claude/skills/wrapped`](.claude/skills/wrapped) | |
-|---|---|
-| `SKILL.md` | The goals, the firm rules and the usual steps |
-| `references/` | Facts, privacy, look, clarity, graphics and the film tool |
-| `scripts/` | Reads the data, draws and encodes the film, checks the captions |
-| `assets/` | The starter scene and the page that plays the film |
+Everything is in [`.claude/skills/wrapped`](.claude/skills/wrapped). `SKILL.md` has the main instructions, `references/` the details, `scripts/` the tools that make and check the film, and `assets/` the starter files.
+
+## For AI assistants
+
+If someone sent you here to make a wrapped, download this repo outside any project, read `.claude/skills/wrapped/SKILL.md`, and follow it for the subject they named. If they didn't name one, ask. If you can't run commands, tell them and stop. Ask before installing anything that's missing.
+
+```
+git clone --depth 1 https://github.com/stuckinaboot/wrapped
+```
 
 ## License
 
