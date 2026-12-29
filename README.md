@@ -74,11 +74,7 @@ You can add a time range and a speed: `/wrapped my-runs.csv 2025-06..2026-03 qui
 
 ## For AI assistants
 
-If someone sent you here to make a wrapped, download this repo outside any project, read `.claude/skills/wrapped/SKILL.md`, and follow it for the subject they named. If they didn't name one, ask. If you can't run commands, tell them and stop. It needs Node, ffmpeg, Python 3 with numpy, and Playwright with Chromium (`npm install -g playwright && npx playwright install chromium`). Install what's missing yourself, after asking them.
-
-```
-git clone --depth 1 https://github.com/stuckinaboot/wrapped
-```
+To make a wrapped, download this repo and follow [`.claude/skills/wrapped/SKILL.md`](.claude/skills/wrapped/SKILL.md). Everything you need is there.
 
 ## License
 

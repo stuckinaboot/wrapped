@@ -30,9 +30,11 @@ Everything else here is advice.
 
 ## How it usually goes
 
-`S` is this skill's folder. `W` is a work folder **outside any repo**, because it holds private stats and many frames. You need Node, Playwright with Chromium, ffmpeg, and Python 3 with numpy.
+`S` is this skill's folder. `W` is a work folder **outside any repo**, because it holds private stats and many frames.
 
-1. **Settle the subject and dates.** Use what they said. In a repo with nothing else said, it's that project. No dates means the past year: the 12 months up to today, so a film made in January isn't empty. Then ask everything you need in [one short message](#the-opening-question), before any other work.
+**Tools.** You need to be able to run commands; if you can't, say so and stop. Check for Node, ffmpeg, Python 3 with numpy, and Playwright with Chromium (`npm install -g playwright && npx playwright install chromium`). Set up whatever is missing yourself rather than handing the user steps, but get their OK first, in the opening question.
+
+1. **Settle the subject and dates.** Use what they said. In a repo with nothing else said, it's that project, unless it's this skill's own repo. If there's no subject at all, ask. No dates means the past year: the 12 months up to today, so a film made in January isn't empty. Then ask everything you need in [one short message](#the-opening-question), before any other work.
 2. **Find the story.** Gather more than you need, then work out two or three different points the subject could make, each with its ending, and keep the strongest. It takes a minute or two and matters more than anything after it. Tell the user about the others when you show the captions or the finished film. Then ask what shape the subject already has. If something happened, with a turn and an ending, tell it as a story. If it's made of parts people know by name, a tour of those parts may be clearer. Many are a bit of both. Leave out big news that doesn't serve the point, unless that would mislead, and tell the user what you left out. [Facts](references/facts.md) covers git history, chat exports, dated lists, metrics and web research.
 3. **Find the look.** Study the subject first: a project has a brand, an animal has a habitat, an event has places. Think of a few different ideas, then pick the one that fits only this. [Look](references/look.md) has ways in, and notes on craft.
 4. **Write the captions.** Read [clarity](references/clarity.md) first. Title the film after its subject, not the tool that made it. A minute holds about ten captions, title included, and one with two sentences counts as two. Run up to 90 seconds rather than rush them.
@@ -51,7 +53,7 @@ Ask once, at the very start, and wait for the answer:
 
 Make it easy to answer in a word: "go" means all the defaults. Skip what their request already answers: "surprise me" is just make it, "make it quick" is Quick, "movies in 2026" is that calendar year. If nothing is left to ask, start.
 
-Add to the same message only what you can't settle yourself: the angle, if a topic is very broad, and any yes you need to use something private. If nobody is there to answer, use the defaults, pick the angle, leave the private things out, and say so at the end. A plain "go" isn't a yes to using something private.
+Add to the same message only what you can't settle yourself: the angle, if a topic is very broad, any tools you need to install, and any yes you need to use something private. If nobody is there to answer, use the defaults, pick the angle, leave the private things out, and say so at the end. A plain "go" isn't a yes to using something private.
 
 After that, don't stop to ask unless you can't go on without them, or you find you need a yes for something private and the film doesn't work without it.
 
