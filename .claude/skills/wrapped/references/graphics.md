@@ -32,8 +32,9 @@ Times are from a 4-core machine with no GPU. Mixing works well: a shader sky beh
 Each scene can use real photos and clips, ones you make up, or a mix: pick whatever serves it best. If the user says which they want, do that.
 
 - **Real ones hit hardest when the subject is theirs,** like their own dog, or when people would know it on sight, like a film's poster. Made-up ones can show what nobody photographed.
-- **Build them into the film's world.** A photo pinned to a wall or a clip on a cinema screen belongs. A row of full-screen photos is a slideshow. Match the light, grain and colour around them.
-- **Real means real.** Check at the source that each shows the right person, place and date. Don't alter what real people look like or do. Never let a made-up or generated picture pass for a real photo or footage: draw it so nobody could mistake it, or say so on screen.
+- **Build them into the film's world.** A photo pinned to a wall or a clip on a cinema screen belongs. A row of full-screen photos is a slideshow. Match the light, grain and colour around them. One drawn scene among real ones looks like a gap, so mix on purpose.
+- **Leave room for the words.** Captions mustn't cover faces. Put the subject on one side and the words on the other, and let the best pictures play a moment without any.
+- **Real means real.** Check at the source that each shows the right person, place and date, and that nothing in the background gives away what comes later. Galleries that anyone can add to, such as fan sites, mix in fan art and wrong pictures: match each one against an official page or trailer, and drop it if you can't tell. Don't alter what real people look like or do. Never let a made-up or generated picture pass for a real photo or footage: draw it so nobody could mistake it, or say so on screen.
 - **Finding them:** take them from openly published pages, such as an archive, a press page or a trailer, at the largest size. List where each came from in `images` in `story.json`. If others own any, tell the user once, when you hand over the film, that a post using them could be taken down. Whether to use them is the user's choice.
 - **Fonts, models and music** need a licence that allows sharing.
 

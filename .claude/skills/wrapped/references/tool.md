@@ -52,6 +52,11 @@ const beach=await pic('scene/beach.jpg'); // photos: load once, before ready
 // a clip of `count` frames that starts at second `start`: load each frame inside frame(t)
 const clip=(name,start,count,t)=>pic(`scene/clips/${name}/${String(Math.min(count-1,Math.max(0,Math.round((t-start)*FPS)))).padStart(5,'0')}.jpg`);
 X.drawImage(await clip('dog',12,96,t),x,y,w,h);
+// fill a box without stretching. fx, fy: the point to keep in view, 0 to 1. zoom: 1 and up, move it slowly with t
+const cover=(i,x,y,w,h,fx=.5,fy=.5,zoom=1)=>{const k=Math.max(w/i.width,h/i.height)*zoom,sw=w/k,sh=h/k,at=(f,all,part)=>Math.min(all-part,Math.max(0,f*all-part/2));X.drawImage(i,at(fx,i.width,sw),at(fy,i.height,sh),sw,sh,x,y,w,h)};
+cover(beach,0,0,W,H,.3,.4,1+.05*(t-12)/4);
 ```
+
+Choose the point to keep in view for each picture, by looking at it.
 
 In Three.js, draw them on a canvas and use that as the texture. Shrink a large photo onto a canvas once and reuse it, rather than scaling it on every frame.
