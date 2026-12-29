@@ -47,12 +47,14 @@ Please don't add private data, or fonts, pictures or music you don't have the ri
 
 Everything is in [`.claude/skills/wrapped`](.claude/skills/wrapped). `SKILL.md` has the main instructions, `references/` the details, `scripts/` the tools that make and check the film, and `assets/` the starter files.
 
+## Behind the scenes
+
+Your AI often uses tools like Node, Playwright and ffmpeg to draw the film and put it together. It takes care of those itself, so there's nothing for you to install by hand. It may just ask for your OK first.
+
 <details>
-<summary><b>For developers: install it as a skill, and what it runs on</b></summary>
+<summary><b>For developers: keep it installed as a skill</b></summary>
 
-You don't need any of this to make a film.
-
-**Keep it installed.** This is for people who want to type `/wrapped brown bears` any time, without pasting the message. With [Node](https://nodejs.org) installed, run:
+You don't need this to make a film. It's for people who want to type `/wrapped brown bears` any time, without pasting the message. With [Node](https://nodejs.org) installed, run:
 
 ```
 npx skills add stuckinaboot/wrapped -g
@@ -68,17 +70,11 @@ It asks which AI to add it to. You can also copy the [`.claude/skills/wrapped`](
 
 You can add a time range and a speed: `/wrapped my-runs.csv 2025-06..2026-03 quick`. In a project's folder, `/wrapped` alone makes a film about that project.
 
-**What it runs on.** The film is drawn wherever your AI runs its commands, on your computer or in the cloud. That needs Node, [ffmpeg](https://ffmpeg.org), Python 3 with numpy, and Playwright with Chromium. Your AI can install what's missing. To install Playwright yourself:
-
-```
-npm install -g playwright && npx playwright install chromium
-```
-
 </details>
 
 ## For AI assistants
 
-If someone sent you here to make a wrapped, download this repo outside any project, read `.claude/skills/wrapped/SKILL.md`, and follow it for the subject they named. If they didn't name one, ask. If you can't run commands, tell them and stop. Ask before installing anything that's missing.
+If someone sent you here to make a wrapped, download this repo outside any project, read `.claude/skills/wrapped/SKILL.md`, and follow it for the subject they named. If they didn't name one, ask. If you can't run commands, tell them and stop. It needs Node, ffmpeg, Python 3 with numpy, and Playwright with Chromium (`npm install -g playwright && npx playwright install chromium`). Install what's missing yourself, after asking them.
 
 ```
 git clone --depth 1 https://github.com/stuckinaboot/wrapped
