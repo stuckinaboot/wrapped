@@ -1,6 +1,6 @@
 ---
 name: wrapped
-description: Make a short cinematic "Wrapped" film with music about anyone's or anything's year, in a style invented for that subject. Works for a repo, product or project, a person's year with Claude, ChatGPT or Claude Code, anything with dates, such as your own runs, or any topic in the world, such as the World Cup, movies or the Epstein files. Covers the past year by default, or any time range. Use when the user asks for a wrapped, year in review or recap film, or wants to change one.
+description: Make a short cinematic "Wrapped" film with music about anyone's or anything's year, in a style invented for that subject. Works for a repo, product or project, a person's year with Claude, ChatGPT or Claude Code, something of your own, such as your dog's year, anything with dates, or any topic in the world, such as the World Cup, movies or the Epstein files. Covers the past year by default, or any time range. Use when the user asks for a wrapped, year in review or recap film, or wants to change one.
 user-invocable: true
 argument-hint: "[what it's about] [time range] [quick | standard | full] | [what to change]"
 ---
@@ -53,7 +53,7 @@ Ask once, at the very start, and wait for the answer:
 
 Make it easy to answer in a word: "go" means all the defaults. Skip what their request already answers: "surprise me" is just make it, "make it quick" is Quick, "movies in 2026" is that calendar year. If nothing is left to ask, start.
 
-Add to the same message only what you can't settle yourself: the angle, if a topic is very broad, any tools you need to install, and any yes you need to use something private. If nobody is there to answer, use the defaults, pick the angle, leave the private things out, and say so at the end. A plain "go" isn't a yes to using something private.
+Add to the same message only what you can't settle yourself: the angle, if a topic is very broad, the [details only they know](references/facts.md#from-memory), if it's about their own life, any tools you need to install, and any yes you need to use something private. If nobody is there to answer, use the defaults, pick the angle, leave the private things out, and say so at the end. If the film can't be made without details only they know, stop there instead of making them up. A plain "go" isn't a yes to using something private.
 
 After that, don't stop to ask unless you can't go on without them, or you find you need a yes for something private and the film doesn't work without it.
 

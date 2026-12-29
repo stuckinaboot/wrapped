@@ -1,6 +1,6 @@
 # Project Wrapped
 
-Make a Wrapped of anything. It's like Spotify Wrapped, but for whatever you like: the World Cup, movies, the Epstein files, your own runs, or a GitHub repo. You get a short film, about a minute long, with its own look and its own music.
+Make a Wrapped of anything. It's like Spotify Wrapped, but for whatever you like: the World Cup, movies, the Epstein files, your dog's year, or a GitHub repo. You get a short film, about a minute long, with its own look and its own music.
 
 It's free and open source.
 
@@ -18,7 +18,7 @@ Read https://github.com/stuckinaboot/wrapped and make a wrapped of the World Cup
 
 ## Good to know
 
-**What can I wrap?** Anything. Your AI looks up topics like the World Cup on the web. For a GitHub repo, give it the link. For something of your own, like your runs, give it your data.
+**What can I wrap?** Anything. Your AI looks up topics like the World Cup on the web. For a GitHub repo, give it the link. For something of your own, like your dog's year, tell it a few memories and roughly when they happened.
 
 **What timeframe does it cover?** The past year, unless you say otherwise. You can just write "movies in 2024".
 

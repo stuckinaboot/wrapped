@@ -33,6 +33,14 @@ Only read exports that belong to the user. If the data covers part of the year, 
 **Anything with dates.** `python3 $S/scripts/activity.py 2026 runs.csv --date Start`. It finds the date column itself if you leave out `--date`. Turn other sources into a CSV first, with one row per run, book or photo.
 
 
+## From memory
+
+Some subjects exist only in the user's head: their dog's year, a trip, a baby's first year. If they gave no details, ask for them in the opening message: three to five memories, roughly when each happened, what the subject looks like, and any names to use. Make it easy: rough dates and half sentences are fine, and so are photos or notes.
+
+- **Never make anything up:** no invented events, dates, numbers, breeds or quirks. "In spring" is better than a guessed day. If the picture has to show something they didn't mention, such as the dog's colour, keep it plain.
+- **Few details make a shorter film,** not a padded one. One small, true thing is worth more than a general line that fits anyone.
+- Their word is the source. Write "told by the user" as the `source` of a number.
+
 ## Find the numbers
 
 Ask what the project exists to do, or what the person would be proud of, then count that. For a project, read the README, docs and main features first.
