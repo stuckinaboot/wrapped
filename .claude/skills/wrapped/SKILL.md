@@ -75,6 +75,8 @@ After that, don't stop to ask unless you can't go on without them, or you find y
 | **Standard** (default) | Whatever suits the subject, kept light to draw | One, and a second if the first misread the story | 20 minutes |
 | **Full** | As rich as the idea deserves, detailed 3D included | Two to four | 20 to 40 minutes |
 
+**Full isn't the limit.** If they ask for better than that, such as "as good as you can make it", start from Full and keep going past its time and number of viewers. Each round, find the weakest thing in the story, picture, motion or music, fix it, and show the film to someone fresh. Stop when a round finds nothing worth fixing, or at any time or budget they gave. Tell them in the opening question that it takes longer and costs more, and ask for a limit if they want one.
+
 Whatever the speed, the story comes first. Richer pictures on a weaker story lose to a simple film with something to say.
 
 Times are for a 4-core machine with no GPU. Facts, privacy and fairness get the same care at every speed.
