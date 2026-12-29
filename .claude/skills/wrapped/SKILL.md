@@ -9,6 +9,16 @@ argument-hint: "[what it's about] [time range] [quick | standard | full] | [what
 
 Make a short film, about a minute, that someone would send to a friend. You're the director: the picture, the pacing, the type and the music are yours to invent.
 
+## If you're reading this on the web
+
+Skip this if the skill's other files are next to this one. Otherwise download the whole folder first, because you need its scripts too, and work from the copy:
+
+```sh
+S=$(mktemp -d) && curl -fsSL https://github.com/stuckinaboot/wrapped/archive/refs/heads/main.tar.gz | tar -xz -C "$S" --strip-components=4 wrapped-main/.claude/skills/wrapped && echo "$S"
+```
+
+If that's blocked, `git clone --depth 1 https://github.com/stuckinaboot/wrapped` has it in `.claude/skills/wrapped`. To only read the references, here they are as plain text: [facts](https://raw.githubusercontent.com/stuckinaboot/wrapped/main/.claude/skills/wrapped/references/facts.md), [sharing](https://raw.githubusercontent.com/stuckinaboot/wrapped/main/.claude/skills/wrapped/references/sharing.md), [look](https://raw.githubusercontent.com/stuckinaboot/wrapped/main/.claude/skills/wrapped/references/look.md), [clarity](https://raw.githubusercontent.com/stuckinaboot/wrapped/main/.claude/skills/wrapped/references/clarity.md), [graphics](https://raw.githubusercontent.com/stuckinaboot/wrapped/main/.claude/skills/wrapped/references/graphics.md), [tool](https://raw.githubusercontent.com/stuckinaboot/wrapped/main/.claude/skills/wrapped/references/tool.md).
+
 ## What great looks like
 
 - **It could only be about this subject.** Swap the title for another and it should stop making sense.
