@@ -90,7 +90,7 @@ If sources disagree, or measure slightly different things, use a range, say whos
 - Plain team or party colours are fine for results, and mean only that: don't use them for ticks, crosses or highlights. Give the losing side its due, and don't draw real people.
 
 **Tone.** If people were hurt, or the subject divides people, set `"tone": "quiet"`: quiet music and no showmanship. Then also:
-- Use a plain title, "The Iran War, 2026" rather than "Iran War Wrapped".
+- If the film is mainly about people dying, such as a war or a disaster, use a plain title, "The Iran War, 2026" rather than "Iran War Wrapped". Other serious subjects keep the usual name.
 - Never let a light, a dot or a picture stand for the dead.
 - Give casualty figures in a caption line, never as the big number, and as a sourced range unless the count is small and undisputed.
 - End without a joke or a cheer. Choose a picture that suits the subject; most cheerful ones won't.
