@@ -18,6 +18,7 @@ function load(){
  film.frames=Math.round(film.seconds*film.fps);
  if(!s.title)bad.push('title: needed');
  if(!(s.period??s.year))bad.push('period: needed, like "2026" or "Jun 2025 to May 2026"');
+ if(/\b(past|last)\b/i.test(s.period??"")&&!s.dates)bad.push('dates: needed with a period like "The past 12 months", such as "December 31, 2025 to December 30, 2026"');
  if(!(film.seconds>=5&&film.seconds<=180))bad.push('seconds: 5-180');
  if(!(film.fps>=12&&film.fps<=60))bad.push('fps: 12-60');
  if(film.size.length!==2||film.size.some(n=>!(n>=320&&n<=3840)||n%2))bad.push('size: two even numbers, 320-3840');
@@ -161,7 +162,7 @@ function encode(){
  fs.copyFileSync(frame(Math.min(film.frames-1,Math.floor((s.poster??film.seconds*.958)*film.fps))),at('page/poster.jpg')); // straight from the drawn frame, so the colours match
  const fill={TITLE:esc(s.title),ALT:esc([`${s.title}, ${s.period??s.year}, a ${film.seconds}-second film.`,s.description,'Captions:',...cards(s).map(words),s.credit].filter(Boolean).join(' ')),
   ABOUT:esc(`A short animated film with music: a year in review, in the spirit of end-of-year wrapped recaps. ${s.description??''} Press play to watch, full screen if you like.`),SOURCES:sourceList(s),
-  LENGTH:film.seconds===60?'One minute':`${film.seconds} seconds`,RATIO:`${w}/${h}`,FIT:(w/h).toFixed(4),
+  LENGTH:film.seconds===60?'One minute':`${film.seconds} seconds`,DATES:s.dates?`<br>Covers ${esc(s.dates)}`:'',RATIO:`${w}/${h}`,FIT:(w/h).toFixed(4),
   GROUND:st.ground??'#000000',BUTTON:st.accent??'#ffffff',BUTTON_INK:st.buttonInk??'#000000',INK:st.ink??'#ffffff',
   FONT_FACE:st.font?'@font-face{font-family:Brand;src:url(font.woff2)}':'',FAMILY:(st.font?'Brand,':'')+'Jost,Futura,"Century Gothic",sans-serif'};
  fs.writeFileSync(at('page/index.html'),fs.readFileSync(path.join(skill,'assets/page.html'),'utf8').replace(/\{\{(\w+)\}\}/g,(_,k)=>fill[k]));

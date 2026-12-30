@@ -22,7 +22,7 @@ p{margin:14px 20px;text-align:center;opacity:.75}
 <main><div class="film">
 <video id="film" src="film.mp4" poster="poster.jpg" preload="metadata" playsinline aria-label="{{ALT}}"></video>
 <button id="play"><span><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M1 1l14 8-14 8z" fill="currentColor"/></svg>Play film</span></button>
-</div><p>{{LENGTH}}, best with sound on</p>{{SOURCES}}</main>
+</div><p>{{LENGTH}}, best with sound on{{DATES}}</p>{{SOURCES}}</main>
 <script>{
 const v=document.getElementById('film'),b=document.getElementById('play');
 b.onclick=()=>{v.controls=true;b.hidden=true;v.play().catch(()=>{b.hidden=false;v.controls=false})};

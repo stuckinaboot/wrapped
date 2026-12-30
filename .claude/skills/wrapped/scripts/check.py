@@ -171,7 +171,7 @@ def check(path):
                 found.append(f"misleading rounding: \"{f['value']}\" for {f['actual']}")
         backed = {as_number(f["value"]) for f in facts}
         plain = shown(card)
-        for name in story.get("names", []):
+        for name in [*story.get("names", []), *filter(None, [story.get("period")])]:
             plain = re.sub(re.escape(name), "", plain, flags=re.I)
         plain = without_dates(plain, card.get("sources"), story.get("asOf"))
         for m in re.finditer(WORDS, plain, re.I):

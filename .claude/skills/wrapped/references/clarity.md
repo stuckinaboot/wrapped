@@ -5,10 +5,11 @@ A film can be true and beautiful and still leave people asking "what does that m
 ## While writing
 
 - **Say what the subject is,** early and in a few plain words, unless everyone knows. A name isn't an explanation.
-- **Start right away.** About five seconds in, a viewer knows the subject and the period and has seen something real happen. Let that first moment teach the visual idea. If the idea needs setting up first, pick a simpler one.
+- **Start right away.** About five seconds in, a viewer knows the subject and the period and has seen something real happen. Open on one of the most startling facts, before the title if that's stronger, but save the one the ending needs. Let that first moment teach the visual idea. If the idea needs setting up first, pick a simpler one.
 - **Don't explain the style.** "A forest keeps its story in rings" only justifies drawing rings. "A dry spring, then the wettest autumn in 40 years" is about the year. Saying what a mark counts is fine when it's needed: "Each leaf is 100 trees." A mark should mean one thing for the whole film.
 - **Use words people already know.** Watch for the subject's own jargon, for words borrowed from the picture's world, and for regional ones. A clever word that needs explaining isn't worth it.
 - **Make each caption stand alone.** What is it, who did it, why should I care? Be careful with "it", "now" and "through".
+- **Write dates that last.** People may watch next year, so "in January" beats "this January" or "last month".
 - **Use the names people know,** and make clear what each number is about.
 - **Watch what the picture says about the words.** Crossing out "Free entry" says the opposite of keeping it.
 - **Numbers shouldn't raise questions.** If two seem to disagree, or one sounds small without context, explain it or drop it.
