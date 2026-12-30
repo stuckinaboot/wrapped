@@ -50,7 +50,7 @@ Then type `/wrapped the World Cup` in Claude Code any time. In Codex, it's `$wra
 
 **Can it use real photos and videos?** Yes. Your AI picks real or made-up images, whichever suits each scene. Tell it if you'd rather have one or the other, or give it your own photos and clips.
 
-**Is it private?** Yes. When you use this skill, your data is shared only with your AI. Nothing is sent to us, and nobody else sees your film unless you share it. For public topics, your AI also searches the web.
+**Is it private?** Yes. When you use this skill, your data is shared only with your AI. Nothing is sent to us, and nobody else sees your film unless you share it. Your AI's own privacy settings still apply, like in any chat. For public topics, your AI also searches the web.
 
 **Can I change it afterwards?** Yes. Just say what: "make the ending slower".
 
