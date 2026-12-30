@@ -66,7 +66,7 @@ Ideas, bug reports and pull requests are welcome. Start with [CONTRIBUTING.md](C
 
 ## For AI assistants
 
-To make a wrapped, download this repo and follow [`.claude/skills/wrapped/SKILL.md`](.claude/skills/wrapped/SKILL.md). Everything you need is there.
+Asked to make a Wrapped? Read [SKILL.md](.claude/skills/wrapped/SKILL.md) and follow it. It covers everything, including what to download.
 
 ## License
 
