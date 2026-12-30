@@ -68,16 +68,35 @@ Ask what the project exists to do, or what the person would be proud of, then co
 - **Count the timeframe only.** Subtract the total from the day before it starts, or filter by date.
 - **Look behind each number** before trusting it: how much is bots, one big user, or one big day? Say what you found. Wallets and accounts aren't people.
 - **Leave out what misleads.** If activity fell, show a total and don't imply growth.
-- **Pick 4-6.** If the user is reviewing, show them the candidates with the captions. Either way, tell them how each number was counted and what could mislead.
+- **Pick a range,** not the same measure again and again: see [below](#a-range-of-discoveries). If the user is reviewing, show them the candidates with the captions. Either way, tell them how each number was counted and what could mislead.
 - **Save the counting script** next to the story so the numbers can be checked and rerun next year.
 
+
+## A range of discoveries
+
+Spotify Wrapped doesn't only say how many minutes you listened. It ranks your top five, shows how they moved month by month, tells you where you stand among other fans, and gives your taste an age. Look for the same variety in any subject:
+
+- **How much:** a total, made easy to picture.
+- **What came top:** a ranking, such as a top five, and who just missed it.
+- **When:** the biggest day, the busiest month, the longest streak.
+- **What changed:** a climb, a fall, an overtaking, this year against last.
+- **How it compares:** a share, or where it stands among others.
+- **What nobody expected:** a first, a record, an oddity, two facts that seem to clash.
+- **What it was like:** a playful summary worked out from the real figures, with the way you got it clear.
+
+A minute has room for about six to eight, using several different measures. For movies, that could be ticket sales, but also the longest film, the most common genre, the biggest flop and the best return on its budget. The data often needs a second source, or a count of your own.
+
+- **Go for surprise, not coverage.** Skip a kind that has nothing good. Never stretch a weak or shaky number to fill a gap.
+- **A ranking needs the whole field.** Say what it ranks by, use one source and one date for all of it, and check that nothing is missing.
+- **When there are few numbers,** as in a film from memory, use different kinds of moments instead: a first, a favourite, a worst day. Don't invent figures.
+- **On serious subjects,** never rank or play with harm to people. Vary the questions instead: what happened, when, who decided, what changed.
 
 ## Topics
 
 Someone will treat this film as true, so the bar is higher.
 
 **Facts**
-1. Search for the main events and numbers in the range. Collect more than six, then choose. Look for the figure that complicates the headline too, such as more trees planted but less forest. It's often the real story, and leaving it out can mislead.
+1. Search for the main events and numbers in the range. Collect at least twice what you need, on [different questions](#a-range-of-discoveries), then choose. Look for the figure that complicates the headline too, such as more trees planted but less forest. It's often the real story, and leaving it out can mislead.
 2. **Open every page you cite** and find the exact sentence behind each number. Saving the page's text and searching it is quickest. Search and fetch summaries get numbers and dates wrong. If a page won't open, find another or drop the claim.
 3. Prefer whoever produced the figure: an agency, a study, an official count. Otherwise use two sites that got it separately, not two copies of one report. A news story quoting that agency or company counts as the source if the caption says whose figure it is.
 4. Check the dates: did it happen inside the range, and is it a calendar or a fiscal year? Say what a record is a record for.

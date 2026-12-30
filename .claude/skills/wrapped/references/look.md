@@ -25,7 +25,7 @@ If an object is part of the UI, redraw it with made-up content. Never use a real
 
 Ask what the subject looks, sounds and moves like, then find one picture that can hold the whole story and change as it goes. The best ones come from an object or place the subject already has, not from a general symbol for time or growth.
 
-Ask of each idea: what happens in the middle, when things go wrong or quiet? What does the last shot show that the first couldn't?
+Ask of each idea: can it show a ranking, a peak and an oddity, or only more of one thing? What happens in the middle, when things go wrong or quiet? What does the last shot show that the first couldn't?
 
 Don't use company logos or make the film look like it came from them, unless it's the user's own project.
 
@@ -34,7 +34,7 @@ Don't use company logos or make the film look like it came from them, unless it'
 What tends to separate a film from a slideshow:
 
 - **Something always moves**, with weight: ease in and out, overlap, let things settle. Camera, light and weather count.
-- **Watch the middle.** That's where films turn into slides: a title and a figure, one after another. Let the picture do the telling there, and cut any scene that doesn't move the point along.
+- **Watch the middle.** That's where films turn into slides: a title and a figure, one after another. Let the picture do the telling there, and cut any scene that says nothing new. Let facts arrive in different ways: a ranking that overtakes itself, a guess before the answer, a total that builds, a close-up on one odd thing.
 - **Contrast.** Wide and close, busy and still, loud and quiet. Hold the best image longer than feels safe.
 - **Depth and light** even in flat styles: layers, haze, shadows, grain, a light source that changes.
 - **Type is part of the picture.** A typeface that suits the subject, few words, time to read them, clear of anything that moves behind them. Keep each caption fully in view and still enough to read for about 2.5 seconds, longer if it has a number.

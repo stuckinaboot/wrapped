@@ -98,10 +98,11 @@ def fair(value, actual):
     if re.search(r"about|around", low):
         return abs(n - actual) <= actual * 0.05
     number, _, unit = re.match(r"\D*(" + NUMBER + r")(\s*)(.*)", low).groups()
-    if not re.match(r"(k|m|b|t|thousand|million|billion|trillion)\b", unit):
-        places = len(number.partition(".")[2])  # 585 or 63% may stand for 585.42 or 62.7%
-        return n in (round(actual, places), int(actual * 10 ** places) / 10 ** places)
-    return n == actual
+    places = len(number.partition(".")[2])  # 585 or 63% may stand for 585.42 or 62.7%
+    rounded = n in (round(actual, places), int(actual * 10 ** places) / 10 ** places)
+    if re.match(r"(k|m|b|t|thousand|million|billion|trillion)\b", unit):  # "$968 million" for 968,026,969, but not "2 million" for 1.9 million
+        return rounded and abs(n - actual) <= actual * 0.01
+    return rounded
 
 def wording(value, card_text):
     """The value with the word before it on screen, so 'over' counts even if it isn't part of the value."""

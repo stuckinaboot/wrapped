@@ -12,7 +12,7 @@ A film can be true and beautiful and still leave people asking "what does that m
 - **Use the names people know,** and make clear what each number is about.
 - **Watch what the picture says about the words.** Crossing out "Free entry" says the opposite of keeping it.
 - **Numbers shouldn't raise questions.** If two seem to disagree, or one sounds small without context, explain it or drop it.
-- **Give each moment one thing to look at.** If a caption, a number and a picture compete, keep the one that serves the point. Don't give the ending away early.
+- **Give each moment one thing to look at.** If a caption, a number and a picture compete, keep the one that matters most. A top five shown together is one thing. Don't give the ending away early.
 - **Give the key fact the space.** If the ending depends on something, it can't be small print.
 
 A little mystery is fine if the film answers it.
@@ -25,7 +25,7 @@ Show the preview to someone who knows nothing about it. If you can start a fresh
 2. Did the pictures make sense without being explained? Did any line talk about the style instead of the subject?
 3. Go through every line of text. What does it mean? Which words were unclear, or came too early?
 4. Where did your eye go? Was anything distracting, or on screen without helping?
-5. What would you tell a friend it said? What was its one point, or was it a list?
+5. Without looking back, which facts do you remember? Did they tell you different things, or the same kind of thing again and again? What did it all add up to?
 
 Compare the answers with what you meant. Fix whatever they got wrong or had to guess, usually by changing words rather than adding them, then ask a new viewer, since the last one now knows. Every viewer finds something, so stop once nobody misreads the story, or at the number of viewers for the chosen speed. Don't explain the film to them: if it needs explaining, that's the finding.
 
