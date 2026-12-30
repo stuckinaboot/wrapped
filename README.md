@@ -54,7 +54,7 @@ Then type `/wrapped the World Cup` in Claude Code any time. In Codex, it's `$wra
 
 **Can I change it afterwards?** Yes. Just say what: "make the ending slower".
 
-**Will it get everything right?** Not always. It's told to check every number and keep private things out, but AI makes mistakes. Watch the film through, with the sound on, before you share it. Your AI can't hear the music it wrote.
+**Will it get everything right?** Usually, yes. Your AI checks its facts and numbers, but it can still make mistakes. Watch your film through, with the sound on, before you share it. Your AI can't hear the music it wrote.
 
 ## Get featured
 
