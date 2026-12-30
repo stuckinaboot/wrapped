@@ -35,7 +35,7 @@ What tends to separate a film from a slideshow:
 
 - **Something always moves**, with weight: ease in and out, overlap, let things settle. Camera, light and weather count.
 - **Watch the middle.** That's where films turn into slides: a title and a figure, one after another. Let the picture do the telling there, and cut any scene that says nothing new. Let facts arrive in different ways: a ranking that overtakes itself, a guess before the answer, a total that builds, a close-up on one odd thing.
-- **Contrast.** Wide and close, busy and still, loud and quiet. Hold the best image longer than feels safe.
+- **Contrast.** Wide and close, busy and still, loud and quiet. Hold the best image longer than feels safe. If every fact gets the same size, time and sound, none of them lands, so give the two or three biggest far more of all three. On a serious subject, that weight comes from space and silence, not spectacle.
 - **Depth and light** even in flat styles: layers, haze, shadows, grain, a light source that changes.
 - **Type is part of the picture.** A typeface that suits the subject, few words, time to read them, clear of anything that moves behind them. Keep each caption fully in view and still enough to read for about 2.5 seconds, longer if it has a number.
 - **Numbers become pictures.** 81 bears on a hill beat "81".

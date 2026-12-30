@@ -14,7 +14,7 @@
 
 | Field | Meaning |
 |---|---|
-| `title`, `period` | Needed. `title` is the film's name, "World Cup Wrapped", and also names its page. `period` is what viewers read: "2026", "Jun 2025 to May 2026". |
+| `title`, `period` | Needed. `title` is the film's name, "World Cup Wrapped", and also names its page. `period` is what viewers read. Keep it plain: "2026" if everything shown, totals included, is from 2026, even when the 12 months started a day or two earlier. Otherwise use months, such as "Jun 2025 to May 2026". |
 | `cards` | Every caption, in order: `lines`, and optional `sub`, `stat` and `sources`. This is what gets checked, read to people who can't see the film, and listed as sources, so any words on screen belong here. Add whatever else your scene needs. |
 | `stat` | `value` and `label` as shown, plus `actual` and `source`, which never are. |
 | `facts` | For a number inside a line, in digits or in words ("one of eight", "billions"): a list of `value`, `actual`, `source`, such as `{"value": "over $640 million", "actual": 641059523, "source": "https://..."}`. |
