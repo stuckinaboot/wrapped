@@ -8,7 +8,7 @@
 
 [Website](https://projectwrapped.com) · [Usage](#usage) · [Questions](#questions) · [Contribute](CONTRIBUTING.md) · [MIT license](LICENSE)
 
-<a href="https://projectwrapped.com"><img src="assets/wrapped-films.webp" alt="Scenes from four films: World Cup Wrapped, Noodle Wrapped, about a dog, GitHub Repos Wrapped and Net Wrapped" width="720"></a>
+<a href="https://projectwrapped.com"><img src="assets/wrapped-films.webp" alt="Scenes from four films: World Cup Wrapped, Noodle Wrapped, about a dog, Net Wrapped and GitHub Repos Wrapped" width="720"></a>
 
 *Made by an AI with this skill. [Watch Movies Wrapped](https://projectwrapped.com) to see a whole film.*
 
